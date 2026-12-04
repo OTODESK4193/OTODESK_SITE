@@ -149,21 +149,21 @@ window.PLUGINS = [
     type: "Instrument",
     platform: { en: "Windows / VST3", jp: "Windows / VST3" },
     year: "2026",
-    version: "v1.1.0 (Coming Soon)",
+    version: "v1.1.3 (Coming Soon)",
     status: "ComingSoon",
     comingSoon: true,
-    featured: false,
+    featured: true,
     featureUrl: "wavetable.html",
     downloadUrl: "https://github.com/OTODESK4193/Wavetable/releases",
     sourceUrl: "https://github.com/OTODESK4193/Wavetable",
     screenshot: "screenshots/wavetable-main.jpg",
     tagline: {
-      en: "This might be a monster. 3 Morph slots, Color engine, OTT & Soothe, and 32-step Euclidean Arp.",
-      jp: "これは怪物（モンスター）かもしれない。3Morphスロット、Colorエンジン、OTT/Soothe、32ステップ幾何学ユークリッドARP搭載。"
+      en: "This Might Just Be a Monster. Infinite Timbral Evolution Spoken Through Waveforms.",
+      jp: "これは怪物（モンスター）かもしれない — 波形が語る、無限の音色進化。"
     },
     description: {
-      en: "1×OSCに3つのMorphing（19モード）。他社シンセでは見かけないColorエンジン、OTTやSOOTHEも標準搭載！v1.1.0では25パターン・32ステップ幾何学ユークリッドリズム・5段構成16ステップシーケンサーを備えた強力なARPタブを新設。数式波形生成器「Formula Generator」や即戦力サウンドを1クリック生成する「GENERATE」ボタンも搭載した次世代モンスターシンセ。",
-      jp: "1×OSCに3つのMorphing（19モード）。他社シンセでは見かけないColorエンジン、OTTやSOOTHEも標準搭載！v1.1.0では25パターン・32ステップ幾何学ユークリッドリズム・5段構成16ステップシーケンサーを備えた強力なARPタブを新設。数式波形生成器「Formula Generator」や即戦力サウンドを1クリック生成する「GENERATE」ボタンも搭載した次世代モンスターシンセ。"
+      en: "Built around 3 independent 19-mode Morph slots and a real-time Formula Generator — uniting dual 12-type logarithmic filters, a 32-step Euclidean + 5-tier 16-step sequencer, IR-based Color engine, 3-band OTT + 12-band Soothe, and 1-click GENERATE.",
+      jp: "波形が語る、無限の音色進化。3段×19モードの超絶Morphとリアルタイム数式波形生成器（Formula Generator）を核に、対数スケール刷新の12種デュアルフィルター、32ステップ・ユークリッド×5段16ステップシーケンサー、IR音色生成「Color」、3バンドOTT＋12バンドSoothe、1クリックGENERATEを1台に集約。"
     },
     features: [
       { en: "Wavetable OSC with 3 Morph slots × 19 modes & Formula Generator", jp: "19モード対応 3段 Morph スロット ＆ 数式波形生成器 (Formula Generator)" },

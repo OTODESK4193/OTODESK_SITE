@@ -699,22 +699,22 @@
               <!-- Left 6 Cols: Dynamic Copy -->
               <div class="lg:col-span-6 flex flex-col items-start text-left gap-4" id="showcase-text-box">
                 <div class="flex items-center gap-2 flex-wrap">
-                  <span id="sc-badge" class="px-2.5 py-0.5 bg-primary text-white font-label-md text-xs font-bold uppercase">HYBRID REVERB</span>
-                  <span id="sc-status" class="px-2.5 py-0.5 bg-white/15 text-white font-label-md text-xs font-bold uppercase">100% FREE // v3.1.0</span>
-                  <span id="sc-motion-badge" class="px-2.5 py-0.5 border border-[#ff6a2b]/50 text-[#ff9a5c] font-label-md text-[10px] tracking-wider uppercase">KINETIC // HARMONIC WAVE</span>
+                  <span id="sc-badge" class="px-2.5 py-0.5 bg-primary text-white font-label-md text-xs font-bold uppercase">WAVETABLE SYNTH</span>
+                  <span id="sc-status" class="px-2.5 py-0.5 bg-white/15 text-white font-label-md text-xs font-bold uppercase">FREE // COMING SOON</span>
+                  <span id="sc-motion-badge" class="px-2.5 py-0.5 border border-[#ff6a2b]/50 text-[#ff9a5c] font-label-md text-[10px] tracking-wider uppercase">KINETIC // GRAIN SCATTER</span>
                 </div>
 
                 <h2 id="sc-title" class="font-headline-xl text-4xl sm:text-6xl md:text-7xl text-white font-black tracking-tight leading-none">
-                  Ambience
+                  Wavetable
                 </h2>
 
                 <!-- Interactive Orange Catchphrase (4 Distinct Kinetic Modes per Plugin) -->
-                <p id="sc-catch" data-motion-mode="harmonic-wave" class="font-headline-md text-xl sm:text-2xl md:text-3xl text-[#ff6a2b] font-extrabold leading-snug select-none" title="プラグインごとに異なる物理インタラクションが反応します（クリックで波動リプル）">
-                  温もりのある、透明。空間の美学を極める。
+                <p id="sc-catch" data-motion-mode="grain-scatter" class="font-headline-md text-xl sm:text-2xl md:text-3xl text-[#ff6a2b] font-extrabold leading-snug select-none" title="プラグインごとに異なる物理インタラクションが反応します（クリックで波動リプル）">
+                  これは怪物（モンスター）かもしれない
                 </p>
 
                 <p id="sc-desc" class="font-body-md text-sm sm:text-base text-white/80 leading-relaxed max-w-xl line-clamp-3">
-                  全8アルゴリズムを帯域ごとに再校正し、後期残響はトゥルーステレオに。金属的な共鳴を抑え、ピッチの揺れない変調へ。16ch FDN &amp; SDN ハイブリッド、104プリセット、最大200秒。
+                  波形が語る、無限の音色進化。3段×19モードのMorph、リアルタイム数式波形生成器、12種対数デュアルフィルター、IR Color、3バンドOTT＋12バンドSootheを統合。
                 </p>
 
                 <!-- Progress Bar for Auto-Cycle -->
@@ -723,14 +723,14 @@
                 </div>
 
                 <div class="flex items-center gap-3 pt-2 flex-wrap">
-                  <a id="sc-detail-link" href="ambience.html" class="px-6 py-3 bg-white text-on-surface hover:bg-primary hover:text-white transition-colors font-label-lg text-sm font-bold flex items-center gap-2">
+                  <a id="sc-detail-link" href="wavetable.html" class="px-6 py-3 bg-white text-on-surface hover:bg-primary hover:text-white transition-colors font-label-lg text-sm font-bold flex items-center gap-2">
                     <span data-i18n-ja="このプラグインの詳細へ" data-i18n-en="Explore Plugin">このプラグインの詳細へ</span>
                     <span class="material-symbols-outlined text-base">arrow_forward</span>
                   </a>
                   <button
                     type="button"
                     id="sc-scroll-btn"
-                    onclick="jumpToPlugin('plugin-07')"
+                    onclick="jumpToPlugin('plugin-05')"
                     class="px-5 py-3 bg-white/10 hover:bg-white/20 text-white border border-white/25 transition-colors font-label-lg text-sm font-bold flex items-center gap-2 cursor-pointer"
                   >
                     <span data-i18n-ja="一覧で位置を見る" data-i18n-en="View in Suite List">一覧で位置を見る</span>
@@ -741,10 +741,10 @@
 
               <!-- Right 6 Cols: Dynamic 3D Screenshot -->
               <div class="lg:col-span-6 flex items-center justify-center">
-                <a id="sc-img-link" href="ambience.html" class="block w-full max-w-[640px] bg-[#0c0d10] p-2 sm:p-3 border border-white/20 shadow-[0_25px_70px_rgba(0,0,0,0.65)] group">
+                <a id="sc-img-link" href="wavetable.html" class="block w-full max-w-[640px] bg-[#0c0d10] p-2 sm:p-3 border border-white/20 shadow-[0_25px_70px_rgba(0,0,0,0.65)] group">
                   <img
                     id="sc-img"
-                    src="screenshots/ambience-main.jpg"
+                    src="screenshots/wavetable-main.jpg"
                     alt="Plugin Preview"
                     class="w-full h-auto max-h-[340px] sm:max-h-[410px] object-contain mx-auto showcase-animate-img"
                   />
@@ -814,7 +814,7 @@
             </button>
           </div>
 
-          <!-- Quick Jump Selector (Order: Ambience -> Granular -> ORGAN-B3 -> EP-ONE -> ...) -->
+          <!-- Quick Jump Selector (Order: Wavetable -> Ambience -> Granular -> ORGAN-B3 -> EP-ONE -> ...) -->
           <div class="flex items-center justify-end">
             <select
               id="plugin-jump-select"
@@ -822,6 +822,7 @@
               class="w-full md:w-auto bg-surface-container-low border border-surface-container-high px-3 py-1.5 font-label-lg text-xs sm:text-sm text-on-surface focus:outline-none focus:border-primary"
             >
               <option value="" data-i18n-ja="プラグインへ直接ジャンプ..." data-i18n-en="Jump to Plugin...">プラグインへ直接ジャンプ...</option>
+              <option value="plugin-05" data-category="synth">Wavetable [COMING SOON]</option>
               <option value="plugin-07" data-category="fx">Ambience</option>
               <option value="plugin-03" data-category="fx">Granular</option>
               <option value="plugin-11" data-category="synth">ORGAN-B3 [COMING SOON]</option>
@@ -829,7 +830,6 @@
               <option value="plugin-01" data-category="synth">PicoSampler</option>
               <option value="plugin-02" data-category="fx">SPECTRA8</option>
               <option value="plugin-04" data-category="synth">LIFT-X</option>
-              <option value="plugin-05" data-category="synth">Wavetable [COMING SOON]</option>
               <option value="plugin-06" data-category="synth">NEXT GEN KICK 2</option>
               <option value="plugin-08" data-category="fx">Quad Morph Filter</option>
               <option value="plugin-09" data-category="synth">ANATOMY</option>
@@ -842,7 +842,7 @@
 
       <!-- ========================================================================= -->
       <!-- 12 PLUGINS CATALOG WITH ABLETON-STYLE FULL-BLEED COLOR BLOCKS (PROPOSAL 1)-->
-      <!-- Order: Ambience -> Granular -> ORGAN-B3 -> EP-ONE -> Suite                -->
+      <!-- Order: Wavetable -> Ambience -> Granular -> ORGAN-B3 -> EP-ONE -> Suite   -->
       <!-- ========================================================================= -->
       <div class="w-full flex flex-col" id="plugins">
 
@@ -863,13 +863,82 @@
           </div>
         </div>
 
+        <!-- ========================================================================= -->
+        <!-- 01. Wavetable (Color Block: Deep Slate Architectural Block)               -->
+        <!-- ========================================================================= -->
+        <section class="plugin-section reveal-section w-full bg-[#181c24] text-[#f5f5f5] border-b border-white/10 scroll-mt-28 py-16 md:py-24 px-4 sm:px-gutter-lg" id="plugin-05" data-category="synth">
+          <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+            <!-- 1. Title & Catchphrase -->
+            <div class="order-1 lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:self-end flex flex-col gap-2.5">
+              <div class="flex items-center gap-3 flex-wrap">
+                <h2 class="font-headline-lg text-3xl sm:text-5xl tracking-tight text-white font-black">Wavetable</h2>
+                <span class="px-3 py-1 bg-primary text-on-primary font-label-md text-xs font-bold">FREE // COMING SOON</span>
+              </div>
+              <p class="font-headline-sm text-lg sm:text-2xl text-[#ff6a2b] font-extrabold leading-snug"
+                 data-i18n-ja="これは怪物（モンスター）かもしれない"
+                 data-i18n-en="This Might Just Be a Monster.">
+                これは怪物（モンスター）かもしれない
+              </p>
+              <p class="font-headline-sm text-sm sm:text-base text-white/95 font-bold"
+                 data-i18n-ja="波形が語る、無限の音色進化。"
+                 data-i18n-en="Infinite Timbral Evolution Spoken Through Waveforms.">
+                波形が語る、無限の音色進化。
+              </p>
+            </div>
+
+            <!-- 2. Screenshot Image -->
+            <div class="order-2 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:row-span-2 lg:self-center">
+              <a href="wavetable.html" class="block bg-black p-2 sm:p-3 shadow-[0_20px_50px_rgba(0,0,0,0.6)] border border-white/15 overflow-hidden group">
+                <img src="screenshots/wavetable-main.jpg" alt="Wavetable" class="w-full h-auto object-contain max-h-[390px] mx-auto transition-transform duration-500 group-hover:scale-[1.02]" />
+              </a>
+            </div>
+
+            <!-- 3. Description, Specs & Action Buttons -->
+            <div class="order-3 lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:self-start flex flex-col gap-5">
+              <p class="font-body-md text-white/80 leading-relaxed"
+                 data-i18n-ja="3段×19モードの超絶Morphとリアルタイム数式波形生成器（Formula Generator）を核に、対数スケール刷新の12種デュアルフィルター、32ステップ・ユークリッド×5段16ステップシーケンサー、IR音色生成「Color」、3バンドOTT＋12バンドSoothe、1クリックGENERATEを1台に集約。"
+                 data-i18n-en="Built around 3 independent 19-mode Morph slots and a real-time Formula Generator — uniting dual 12-type logarithmic filters, a 32-step Euclidean + 5-tier 16-step sequencer, IR-based Color engine, 3-band OTT + 12-band Soothe, and 1-click GENERATE.">
+                3段×19モードの超絶Morphとリアルタイム数式波形生成器（Formula Generator）を核に、対数スケール刷新の12種デュアルフィルター、32ステップ・ユークリッド×5段16ステップシーケンサー、IR音色生成「Color」、3バンドOTT＋12バンドSoothe、1クリックGENERATEを1台に集約。
+              </p>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 py-3.5 border-t border-b border-white/15 text-left font-label-md">
+                <div>
+                  <span class="text-[10px] text-white/50 block">OSCILLATOR</span>
+                  <span class="text-xs font-bold text-white">3-Morph × 19 Modes</span>
+                </div>
+                <div>
+                  <span class="text-[10px] text-white/50 block">DUAL FILTER</span>
+                  <span class="text-xs font-bold text-white">12 True-Log Types</span>
+                </div>
+                <div>
+                  <span class="text-[10px] text-white/50 block">COLOR &amp; DYN</span>
+                  <span class="text-xs font-bold text-white">IR + OTT / Soothe</span>
+                </div>
+                <div>
+                  <span class="text-[10px] text-white/50 block">STATUS</span>
+                  <span class="text-xs font-bold text-[#ff6a2b]">COMING SOON</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 flex-wrap">
+                <a href="wavetable.html" class="px-6 py-3 bg-white text-on-surface hover:bg-primary hover:text-white transition-colors font-label-lg text-sm font-bold flex items-center gap-2">
+                  <span data-i18n-ja="詳細・機能ガイドを見る" data-i18n-en="Explore &amp; Function Guide">詳細・機能ガイドを見る</span>
+                  <span class="material-symbols-outlined text-base">arrow_forward</span>
+                </a>
+                <button disabled class="px-6 py-3 bg-white/10 text-white/50 border border-white/15 cursor-not-allowed font-label-lg text-sm font-bold flex items-center gap-2 select-none">
+                  <span>COMING SOON...</span>
+                  <span class="material-symbols-outlined text-base">schedule</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <!-- ==================================================== -->
-        <!-- 01. Ambience (Color Block: Cool Acoustic Mist)       -->
+        <!-- 02. Ambience (Color Block: Cool Acoustic Mist)       -->
         <!-- ==================================================== -->
         <section class="plugin-section reveal-section w-full bg-[#edf1f5] border-b border-black/10 scroll-mt-28 py-16 md:py-24 px-4 sm:px-gutter-lg" id="plugin-07" data-category="fx">
           <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
             <!-- 1. Title & Catchphrase -->
-            <div class="order-1 lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:self-end flex flex-col gap-2.5">
+            <div class="order-1 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:self-end flex flex-col gap-2.5">
               <div class="flex items-center gap-3 flex-wrap">
                 <h2 class="font-headline-lg text-3xl sm:text-5xl tracking-tight text-on-surface font-black">Ambience</h2>
                 <span class="px-3 py-1 bg-primary text-on-primary font-label-md text-xs font-bold">FREE // v3.1.0 OUT NOW</span>
@@ -882,14 +951,14 @@
             </div>
 
             <!-- 2. Screenshot Image -->
-            <div class="order-2 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:row-span-2 lg:self-center">
+            <div class="order-2 lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:self-center">
               <a href="ambience.html" class="block bg-[#121316] p-2 sm:p-3 shadow-xl border border-black/10 overflow-hidden group">
                 <img src="screenshots/ambience-main.jpg" alt="Ambience" class="w-full h-auto object-contain max-h-[390px] mx-auto transition-transform duration-500 group-hover:scale-[1.02]" />
               </a>
             </div>
 
             <!-- 3. Description, Specs & Action Buttons -->
-            <div class="order-3 lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:self-start flex flex-col gap-5">
+            <div class="order-3 lg:col-span-6 lg:col-start-7 lg:row-start-2 lg:self-start flex flex-col gap-5">
               <p class="font-body-md text-on-surface-variant leading-relaxed"
                  data-i18n-ja="全8アルゴリズムを帯域ごとに再校正し、後期残響はトゥルーステレオに。金属的な共鳴を抑え、ピッチの揺れない変調へ。16ch FDN &amp; SDN ハイブリッド、104プリセット、最大200秒。"
                  data-i18n-en="Every one of the 8 algorithms recalibrated band by band, with a true-stereo late field. Metallic ringing tamed and modulation freed from pitch wobble. 16-ch FDN &amp; SDN hybrid, 104 presets, up to 200s decay.">
@@ -1302,70 +1371,6 @@
           </div>
         </section>
 
-        <!-- ========================================================================= -->
-        <!-- PLUGIN 05: Wavetable (Color Block: Deep Slate Architectural Block)        -->
-        <!-- ========================================================================= -->
-        <section class="plugin-section reveal-section w-full bg-[#181c24] text-[#f5f5f5] border-b border-white/10 scroll-mt-28 py-16 md:py-24 px-4 sm:px-gutter-lg" id="plugin-05" data-category="synth">
-          <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-            <!-- 1. Title & Catchphrase -->
-            <div class="order-1 lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:self-end flex flex-col gap-2.5">
-              <div class="flex items-center gap-3 flex-wrap">
-                <h2 class="font-headline-lg text-3xl sm:text-5xl tracking-tight text-white font-black">Wavetable</h2>
-                <span class="px-3 py-1 bg-primary text-on-primary font-label-md text-xs font-bold">FREE // COMING SOON</span>
-              </div>
-              <p class="font-headline-sm text-lg sm:text-2xl text-[#ff6a2b] font-extrabold leading-snug"
-                 data-i18n-ja="波形が語る、無限の音色進化。"
-                 data-i18n-en="Infinite Timbral Evolution Spoken Through Waveforms.">
-                波形が語る、無限の音色進化。
-              </p>
-            </div>
-
-            <!-- 2. Screenshot Image -->
-            <div class="order-2 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:row-span-2 lg:self-center">
-              <a href="wavetable.html" class="block bg-black p-2 sm:p-3 shadow-[0_20px_50px_rgba(0,0,0,0.6)] border border-white/15 overflow-hidden group">
-                <img src="screenshots/wavetable-main.jpg" alt="Wavetable" class="w-full h-auto object-contain max-h-[390px] mx-auto transition-transform duration-500 group-hover:scale-[1.02]" />
-              </a>
-            </div>
-
-            <!-- 3. Description, Specs & Action Buttons -->
-            <div class="order-3 lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:self-start flex flex-col gap-5">
-              <p class="font-body-md text-white/80 leading-relaxed"
-                 data-i18n-ja="19モード対応の3段Morphスロットと数式波形生成器（Formula Generator）を搭載した次世代ウェーブテーブル・シンセサイザー。32ステップ幾何学ユークリッドリズムシーケンサー、直列/並列切り替え可能なデュアル9タイプフィルター、32ノードMSEG、IR音色エンジンを統合。"
-                 data-i18n-en="A next-generation wavetable synthesizer equipped with 3-stage Morph slots across 19 spectral modes and a mathematical Formula Generator. Integrates a 32-step Euclidean rhythm sequencer, serial/parallel dual 9-mode filters, 32-node MSEGs, and an acoustic IR body engine.">
-                19モード対応の3段Morphスロットと数式波形生成器（Formula Generator）を搭載した次世代ウェーブテーブル・シンセサイザー。32ステップ幾何学ユークリッドリズムシーケンサー、直列/並列切り替え可能なデュアル9タイプフィルター、32ノードMSEG、IR音色エンジンを統合。
-              </p>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 py-3.5 border-t border-b border-white/15 text-left font-label-md">
-                <div>
-                  <span class="text-[10px] text-white/50 block">OSCILLATOR</span>
-                  <span class="text-xs font-bold text-white">3-Morph / 19 Modes</span>
-                </div>
-                <div>
-                  <span class="text-[10px] text-white/50 block">SEQUENCER</span>
-                  <span class="text-xs font-bold text-white">32-Step Euclidean</span>
-                </div>
-                <div>
-                  <span class="text-[10px] text-white/50 block">MODULATION</span>
-                  <span class="text-xs font-bold text-white">2 MSEG (32 Nodes)</span>
-                </div>
-                <div>
-                  <span class="text-[10px] text-white/50 block">STATUS</span>
-                  <span class="text-xs font-bold text-[#ff6a2b]">COMING SOON</span>
-                </div>
-              </div>
-              <div class="flex items-center gap-3 flex-wrap">
-                <a href="wavetable.html" class="px-6 py-3 bg-white text-on-surface hover:bg-primary hover:text-white transition-colors font-label-lg text-sm font-bold flex items-center gap-2">
-                  <span data-i18n-ja="プレビューを見る" data-i18n-en="Preview">プレビューを見る</span>
-                  <span class="material-symbols-outlined text-base">visibility</span>
-                </a>
-                <button disabled class="px-6 py-3 bg-white/10 text-white/50 border border-white/15 cursor-not-allowed font-label-lg text-sm font-bold flex items-center gap-2 select-none">
-                  <span>COMING SOON...</span>
-                  <span class="material-symbols-outlined text-base">schedule</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
-
         <!-- ==================================================== -->
         <!-- PLUGIN 06: NEXT GEN KICK 2 (Color Block: Warm Stone) -->
         <!-- ==================================================== -->
@@ -1660,6 +1665,7 @@
               </p>
               <!-- Clean Plugin Names Without Numbers -->
               <div class="flex flex-wrap gap-1.5 pt-2 text-xs font-label-md text-surface-dim">
+                <span class="px-2.5 py-1 bg-surface/10">Wavetable</span>
                 <span class="px-2.5 py-1 bg-surface/10">Ambience</span>
                 <span class="px-2.5 py-1 bg-surface/10">Granular</span>
                 <span class="px-2.5 py-1 bg-surface/10">ORGAN-B3</span>
@@ -1667,7 +1673,6 @@
                 <span class="px-2.5 py-1 bg-surface/10">PicoSampler</span>
                 <span class="px-2.5 py-1 bg-surface/10">SPECTRA8</span>
                 <span class="px-2.5 py-1 bg-surface/10">LIFT-X</span>
-                <span class="px-2.5 py-1 bg-surface/10">Wavetable</span>
                 <span class="px-2.5 py-1 bg-surface/10">NEXT GEN KICK 2</span>
                 <span class="px-2.5 py-1 bg-surface/10">Quad Morph Filter</span>
                 <span class="px-2.5 py-1 bg-surface/10">ANATOMY</span>
@@ -2159,8 +2164,22 @@
 
       window.addEventListener('scroll', handleHeroScroll, { passive: true });
 
-      // 4. Dynamic Plugins Showcase Reel (Order: Ambience -> Granular -> ORGAN-B3 -> EP-ONE -> ...)
+      // 4. Dynamic Plugins Showcase Reel (Order: Wavetable -> Ambience -> Granular -> ORGAN-B3 -> EP-ONE -> ...)
       const SHOWCASE_PLUGINS = [
+        {
+          id: 'plugin-05',
+          name: 'Wavetable',
+          badge: 'WAVETABLE SYNTH',
+          status: 'FREE // COMING SOON',
+          motionMode: 'grain-scatter',
+          motionLabel: 'KINETIC // GRAIN SCATTER',
+          url: 'wavetable.html',
+          img: 'screenshots/wavetable-main.jpg',
+          catchJa: 'これは怪物（モンスター）かもしれない',
+          catchEn: 'This Might Just Be a Monster.',
+          descJa: '波形が語る、無限の音色進化。3段×19モードのMorph、リアルタイム数式波形生成器、12種対数デュアルフィルター、IR Color、3バンドOTT＋12バンドSootheを統合。',
+          descEn: 'Infinite Timbral Evolution Spoken Through Waveforms. 3-stage 19-mode Morph, Formula Generator, dual 12-type log filters, Color IR, and 3-band OTT + 12-band Soothe.'
+        },
         {
           id: 'plugin-07',
           name: 'Ambience',

@@ -1,1073 +1,1526 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wavetable v1.1.0 — OTODESK | Polyphonic Wavetable Synthesizer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600&family=Geist:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <meta content="web_standard" name="shell-type" />
+  <title>WAVETABLE v1.1.3 // Polyphonic Wavetable Synthesizer | OTODESK</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --bg: #070709;
-      --bg2: #0e0e12;
-      --bg3: #14141a;
-      --ink: #f0eee6;
-      --dim: #706f68;
-      --dim2: #929088;
-      --rule: rgba(255, 255, 255, 0.08);
-      --rule-bright: rgba(255, 255, 255, 0.16);
-      --accent: #00d4ff;
-      --accent-glow: rgba(0, 212, 255, 0.25);
-      --accent-dim: rgba(0, 212, 255, 0.08);
-      --accent-border: rgba(0, 212, 255, 0.4);
-      --mono: "Geist Mono", monospace;
-      --sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    @layer base {
+      html, body { margin: 0; padding: 0; scroll-behavior: smooth; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
     }
-
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--sans);
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-      line-height: 1.6;
-    }
-    a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; height: auto; }
-
-    /* NAVIGATION */
-    .site-nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 1000;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 18px 40px;
-      background: rgba(7, 7, 9, 0.92);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--rule);
-    }
-    .nav-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--mono);
-      font-size: 13px;
-      letter-spacing: 0.12em;
-    }
-    .nav-brand-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
-    }
-    .nav-brand-name { font-weight: 700; color: var(--ink); }
-    .nav-brand-sub { color: var(--dim2); }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-    .lang-toggle {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      font-family: var(--mono);
-      font-size: 11px;
-      padding: 5px 12px;
-      border: 1px solid var(--rule);
-      border-radius: 20px;
-      background: rgba(255,255,255,0.02);
-      cursor: pointer;
-      color: var(--dim2);
-      transition: all 0.2s;
-    }
-    .lang-toggle:hover {
-      border-color: var(--dim2);
-      color: var(--ink);
-    }
-    .lang-toggle .active {
-      color: var(--accent);
-      font-weight: 600;
-    }
-    .nav-back {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--dim2);
-      transition: color 0.2s;
-    }
-    .nav-back:hover { color: var(--accent); }
-
-    /* HERO */
-    .hero {
-      padding: 130px 40px 60px;
-      max-width: 1240px;
-      margin: 0 auto;
-    }
-    .hero-meta {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 28px;
-    }
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      color: var(--accent);
-      border: 1px solid var(--accent-border);
-      background: var(--accent-dim);
-      border-radius: 4px;
-    }
-    .hero-badge-pulse {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 8px var(--accent);
-    }
-    .hero-version {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--dim2);
-      letter-spacing: 0.08em;
-    }
-
-    .hero-headline {
-      font-size: clamp(48px, 8vw, 104px);
-      font-weight: 900;
-      line-height: 0.94;
-      letter-spacing: -0.05em;
-      margin-bottom: 24px;
-      color: var(--ink);
-    }
-    .hero-subheadline {
-      font-size: clamp(22px, 3.2vw, 36px);
-      font-weight: 600;
-      line-height: 1.25;
-      letter-spacing: -0.02em;
-      color: var(--accent);
-      margin-bottom: 24px;
-      max-width: 960px;
-    }
-    .hero-paragraph {
-      font-size: 17px;
-      line-height: 1.8;
-      color: var(--dim2);
-      max-width: 820px;
-      font-weight: 300;
-      margin-bottom: 40px;
-    }
-
-    .hero-buttons {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 56px;
-    }
-    .btn-disabled {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 14px 28px;
-      font-family: var(--mono);
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--dim);
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--rule);
-      cursor: not-allowed;
-      border-radius: 4px;
-    }
-    .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 14px 28px;
-      font-family: var(--mono);
-      font-size: 13px;
-      color: var(--ink);
-      border: 1px solid var(--rule);
-      border-radius: 4px;
-      transition: all 0.2s;
-    }
-    .btn-ghost:hover {
-      border-color: var(--dim2);
-      background: rgba(255,255,255,0.03);
-    }
-
-    /* MAIN SCREENSHOT CONTAINER */
-    .hero-preview {
-      position: relative;
-      border: 1px solid var(--rule-bright);
-      border-radius: 8px;
-      overflow: hidden;
-      background: var(--bg2);
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 40px var(--accent-glow);
-      margin-bottom: 96px;
-    }
-    .hero-preview img {
-      width: 100%;
-      display: block;
-    }
-    .hero-preview-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 20px;
-      background: rgba(14, 14, 18, 0.95);
-      border-bottom: 1px solid var(--rule);
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--dim2);
-    }
-
-    /* SECTION BASICS */
-    .section-wrap {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 40px 40px 100px;
-    }
-    .section-eyebrow {
-      font-family: var(--mono);
-      font-size: 12px;
-      letter-spacing: 0.16em;
-      color: var(--accent);
-      margin-bottom: 16px;
-      text-transform: uppercase;
-    }
-    .section-heading {
-      font-size: clamp(32px, 4.5vw, 56px);
-      font-weight: 800;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      margin-bottom: 48px;
-    }
-
-    /* TAB CONTROL (ABLETON STYLE) */
-    .tab-navigator {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 16px;
-      margin-bottom: 40px;
-      border-bottom: 1px solid var(--rule);
-      scrollbar-width: thin;
-    }
-    .tab-btn {
-      padding: 12px 22px;
-      font-family: var(--mono);
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid var(--rule);
-      border-radius: 4px;
-      color: var(--dim2);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .tab-btn:hover {
-      color: var(--ink);
-      border-color: rgba(255, 255, 255, 0.25);
-    }
-    .tab-btn.active {
-      color: var(--accent);
-      background: var(--accent-dim);
-      border-color: var(--accent);
-      font-weight: 600;
-      box-shadow: 0 0 16px var(--accent-glow);
-    }
-    .tab-tag-new {
-      padding: 2px 6px;
-      font-size: 9px;
-      border-radius: 3px;
-      background: #ff5b35;
-      color: #fff;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-    }
-
-    /* TAB PANEL CONTENT */
-    .tab-panel {
-      background: var(--bg2);
-      border: 1px solid var(--rule-bright);
-      border-radius: 8px;
-      padding: 48px;
-      position: relative;
-      overflow: hidden;
-      animation: fadeIn 0.25s ease-out;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .panel-header {
-      margin-bottom: 36px;
-    }
-    .panel-meta {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--accent);
-      letter-spacing: 0.12em;
-      margin-bottom: 12px;
-      text-transform: uppercase;
-    }
-    .panel-catchphrase {
-      font-size: clamp(28px, 4vw, 48px);
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      color: var(--ink);
-      margin-bottom: 20px;
-    }
-    .panel-desc {
-      font-size: 17px;
-      line-height: 1.8;
-      color: var(--dim2);
-      max-width: 880px;
-      font-weight: 300;
-      margin-bottom: 28px;
-    }
-
-    .badge-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 36px;
-    }
-    .pill-badge {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.04em;
-      padding: 5px 12px;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--rule);
-      color: var(--ink);
-    }
-    .pill-badge.highlight {
-      border-color: var(--accent-border);
-      color: var(--accent);
-      background: var(--accent-dim);
-    }
-
-    .panel-image-wrap {
-      border: 1px solid var(--rule);
-      border-radius: 6px;
-      overflow: hidden;
-      background: #000;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
-    }
-
-    /* SUB-TABS (MODULATION / FORMULA) */
-    .sub-tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-    .sub-tab-btn {
-      font-family: var(--mono);
-      font-size: 11px;
-      padding: 6px 14px;
-      border: 1px solid var(--rule);
-      border-radius: 4px;
-      background: transparent;
-      color: var(--dim2);
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .sub-tab-btn:hover { color: var(--ink); }
-    .sub-tab-btn.active {
-      color: var(--accent);
-      border-color: var(--accent);
-      background: var(--accent-dim);
-    }
-
-    /* INNOVATION GRID */
-    .inno-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-      margin-top: 48px;
-    }
-    .inno-card {
-      background: var(--bg2);
-      border: 1px solid var(--rule);
-      padding: 32px;
-      border-radius: 6px;
-      transition: border-color 0.2s;
-    }
-    .inno-card:hover {
-      border-color: rgba(255, 255, 255, 0.2);
-    }
-    .inno-num {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--accent);
-      margin-bottom: 12px;
-    }
-    .inno-title {
-      font-size: 20px;
-      font-weight: 700;
-      margin-bottom: 12px;
-      letter-spacing: -0.01em;
-    }
-    .inno-desc {
-      font-size: 14px;
-      color: var(--dim2);
-      line-height: 1.7;
-      font-weight: 300;
-    }
-
-    /* SPECS TABLE */
-    .specs-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-      margin-top: 24px;
-    }
-    .specs-table th, .specs-table td {
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--rule);
-      text-align: left;
-    }
-    .specs-table th {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      color: var(--accent);
-      text-transform: uppercase;
-      background: rgba(255, 255, 255, 0.02);
-    }
-    .specs-table td {
-      color: var(--dim2);
-    }
-    .specs-table tr:hover td {
-      color: var(--ink);
-      background: rgba(255, 255, 255, 0.01);
-    }
-
-    /* SIGNAL FLOW DIAGRAM */
-    .flow-card {
-      background: var(--bg2);
-      border: 1px solid var(--rule);
-      padding: 36px;
-      border-radius: 6px;
-      font-family: var(--mono);
-      font-size: 12px;
-      line-height: 1.9;
-      color: var(--dim2);
-      overflow-x: auto;
-      white-space: pre;
-      margin-top: 32px;
-    }
-    .flow-highlight {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    /* FOOTER */
-    .site-footer {
-      border-top: 1px solid var(--rule);
-      padding: 64px 40px;
-      text-align: center;
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--dim);
-    }
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 24px;
-      margin-bottom: 20px;
-      font-size: 13px;
-    }
-    .footer-links a {
-      color: var(--dim2);
-      transition: color 0.2s;
-    }
-    .footer-links a:hover { color: var(--accent); }
-
-    @media (max-width: 768px) {
-      .site-nav { padding: 16px 20px; }
-      .hero { padding: 110px 20px 40px; }
-      .section-wrap { padding: 20px 20px 60px; }
-      .tab-panel { padding: 24px; }
-      .panel-catchphrase { font-size: 26px; }
-      .panel-desc { font-size: 15px; }
-    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f3f3f3; }
+    ::-webkit-scrollbar-thumb { background: #d0d0d0; }
+    ::-webkit-scrollbar-thumb:hover { background: #a63500; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-primary": "#ffffff",
+            "tertiary": "#5c5c5c",
+            "on-surface": "#1a1c1c",
+            "background": "#f9f9f9",
+            "on-secondary-fixed": "#1c1b1b",
+            "surface-container": "#eeeeee",
+            "primary": "#a63500",
+            "primary-container": "#d04400",
+            "surface-container-highest": "#e2e2e2",
+            "on-primary-container": "#fffbff",
+            "surface-tint": "#aa3600",
+            "on-secondary": "#ffffff",
+            "surface-container-high": "#e8e8e8",
+            "on-primary-fixed-variant": "#822700",
+            "on-error": "#ffffff",
+            "on-secondary-container": "#656464",
+            "error-container": "#ffdad6",
+            "inverse-on-surface": "#f1f1f1",
+            "on-tertiary-fixed-variant": "#464747",
+            "on-tertiary-container": "#fefcfc",
+            "on-tertiary-fixed": "#1b1c1c",
+            "surface": "#f9f9f9",
+            "tertiary-fixed": "#e4e2e2",
+            "surface-bright": "#f9f9f9",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed": "#390c00",
+            "outline-variant": "#e5beb2",
+            "secondary-fixed-dim": "#c8c6c5",
+            "secondary-container": "#e5e2e1",
+            "surface-container-lowest": "#ffffff",
+            "outline": "#907065",
+            "inverse-surface": "#2f3131",
+            "secondary": "#5f5e5e",
+            "primary-fixed-dim": "#ffb59c",
+            "tertiary-container": "#757474",
+            "on-surface-variant": "#5c4037",
+            "on-secondary-fixed-variant": "#474646",
+            "primary-fixed": "#ffdbcf",
+            "error": "#ba1a1a",
+            "surface-variant": "#e2e2e2",
+            "surface-dim": "#dadada",
+            "on-background": "#1a1c1c",
+            "on-error-container": "#93000a",
+            "surface-container-low": "#f3f3f3",
+            "inverse-primary": "#ffb59c",
+            "secondary-fixed": "#e5e2e1",
+            "tertiary-fixed-dim": "#c7c6c6"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "margin-lg": "2.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "gutter-lg": "1.5rem",
+            "margin-sm": "1rem",
+            "gutter-sm": "0.5rem"
+          },
+          fontFamily: {
+            "body-lg": ["JetBrains Mono", "monospace"],
+            "label-lg": ["JetBrains Mono", "monospace"],
+            "headline-xl-mobile": ["Inter", "sans-serif"],
+            "headline-sm": ["Inter", "sans-serif"],
+            "headline-xl": ["Inter", "sans-serif"],
+            "headline-md": ["Inter", "sans-serif"],
+            "label-md": ["JetBrains Mono", "monospace"],
+            "headline-lg": ["Inter", "sans-serif"],
+            "label-sm": ["JetBrains Mono", "monospace"],
+            "headline-lg-mobile": ["Inter", "sans-serif"],
+            "body-md": ["JetBrains Mono", "monospace"],
+            "body-sm": ["JetBrains Mono", "monospace"]
+          },
+          fontSize: {
+            "body-lg": ["15px", { lineHeight: "24px", letterSpacing: "-0.01em", fontWeight: "400" }],
+            "label-lg": ["12px", { lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "500" }],
+            "headline-xl-mobile": ["36px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "headline-sm": ["18px", { lineHeight: "22px", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "headline-xl": ["56px", { lineHeight: "60px", letterSpacing: "-0.03em", fontWeight: "700" }],
+            "headline-md": ["24px", { lineHeight: "28px", letterSpacing: "-0.015em", fontWeight: "600" }],
+            "label-md": ["10px", { lineHeight: "12px", letterSpacing: "0.06em", fontWeight: "500" }],
+            "headline-lg": ["40px", { lineHeight: "44px", letterSpacing: "-0.025em", fontWeight: "600" }],
+            "label-sm": ["9px", { lineHeight: "10px", letterSpacing: "0.08em", fontWeight: "500" }],
+            "headline-lg-mobile": ["28px", { lineHeight: "32px", letterSpacing: "-0.02em", fontWeight: "600" }],
+            "body-md": ["13px", { lineHeight: "20px", letterSpacing: "0em", fontWeight: "400" }],
+            "body-sm": ["11px", { lineHeight: "16px", letterSpacing: "0em", fontWeight: "400" }]
+          }
+        }
+      }
+    };
+  </script>
 </head>
-<body>
-<div id="root"></div>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
 
-<!-- React & Babel dependencies -->
-<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
-
-<script type="text/babel">
-
-const TAB_DATA = [
-  {
-    id: "main",
-    num: "01",
-    tabLabel: { jp: "MAIN", en: "MAIN" },
-    eyebrow: { jp: "01 / オシレーター ＆ 3段 モーフィング", en: "01 / OSCILLATOR & 3 MORPH SLOTS" },
-    headline: {
-      jp: "形を変え、倍音を創る。限界のないウェーブテーブル・オシレーター。",
-      en: "ENDLESS FORMS. ZERO LIMITS."
-    },
-    subhead: {
-      jp: "19モードの変態的モーフィングと、三項演算子・論理式対応のリアルタイム数式波形生成器。",
-      en: "19-mode morphing architecture paired with a live mathematical formula synthesizer."
-    },
-    desc: {
-      jp: "単一のウェーブテーブルから、かつてないスペクトル変化を引き出す3基の独立Morphスロット。Bend、PWM、SyncからSpec Gate、Harm Shiftまで19の処理モードを同軸配置。さらにWT BROWSE内には三項演算子（? :）や4ステートMODリンクを備えた数式合成エンジン「Formula Generator」を搭載。12ボイスでも音が痩せないハイブリッド音量補償ユニゾンと即戦力サウンドを1クリック生成する「GENERATE」ボタンも完備。",
-      en: "Three independent Morph slots push a single wavetable from a pure fundamental into radically transformed spectral shapes across 19 modes (Bend, PWM, Sync, Spec Gate, Harm Shift, etc.). Built directly into the WT BROWSE panel, the Formula Generator evaluates mathematical logic—including ternary operators and 4-state MOD links—with live mini-scope visualization. Features 12-voice unison with hybrid gain compensation and the 1-click GENERATE sound designer."
-    },
-    badges: [
-      { text: "19 Morph Modes", highlight: true },
-      { text: "Formula Math Engine", highlight: true },
-      { text: "12-Voice Unison (+3.5dB)", highlight: false },
-      { text: "1-Click GENERATE", highlight: true },
-      { text: "Sub Oscillator Bus", highlight: false },
-      { text: "De-Click Micro-Crossfade", highlight: false }
-    ],
-    hasSubTabs: true,
-    subTabs: [
-      { id: "main_ui", label: { jp: "Main UI", en: "Main UI" }, img: "screenshots/wavetable-main.jpg" },
-      { id: "formula", label: { jp: "Formula Editor (数式波形生成器)", en: "Formula Generator" }, img: "screenshots/wavetable-formula.jpg" }
-    ]
-  },
-  {
-    id: "filter",
-    num: "02",
-    tabLabel: { jp: "FILTER", en: "FILTER" },
-    eyebrow: { jp: "02 / デュアル・マルチモード・フィルター", en: "02 / DUAL MULTI-MODE FILTER" },
-    headline: {
-      jp: "切れ味と温もり。直列と並列が織りなすデュアル音響彫刻。",
-      en: "SHAPE WITH PRECISION. SCULPT WITH CHARACTER."
-    },
-    subhead: {
-      jp: "Zavalishin式TPTフィルターが生む、高レゾナンスでも破綻しない極上のアナログ挙動。",
-      en: "Topology-Preserving Transform filters offering seamless resonance stability and serial/parallel flow."
-    },
-    desc: {
-      jp: "LPF/HPF/BPF/Notchに加え、伝説のMoogサウンドを再現するAnalog Ladder、A-E-I-O-Uの母音をシームレスに行き来するVowel、フィードバック付きComb+、Phaserなど、9種類のフィルターモデルを独立2系統（A/B）搭載。12dB/24dBスロープ切り替えと独立ADSRエンベロープを備え、直列（Serial）と並列（Parallel）のルーティングを可視化ダイアグラムで直感的に操れます。",
-      en: "Two independent filters (A/B) each feature 9 filter models: LPF, HPF, BPF, zero-trap Notch, Comb, Analog Ladder LPF, Vowel (formant morphing), Comb+, and Phaser. Built upon a custom Topology-Preserving Transform (TPT) core, it calculates coefficients with linear interpolation for zero CPU bottlenecks. Route in serial or parallel with a responsive visual diagram and exact DSP curve visualization."
-    },
-    badges: [
-      { text: "9 Filter Topologies", highlight: true },
-      { text: "Custom TPT Zavalishin Core", highlight: true },
-      { text: "Serial / Parallel Routing", highlight: true },
-      { text: "12dB / 24dB Slopes", highlight: false },
-      { text: "Per-Filter ADSR Envelope", highlight: false },
-      { text: "Vowel Formant Morphing", highlight: false }
-    ],
-    img: "screenshots/wavetable-filter.jpg"
-  },
-  {
-    id: "mod",
-    num: "03",
-    tabLabel: { jp: "MODULATION", en: "MODULATION" },
-    eyebrow: { jp: "03 / ディープ・モジュレーション・スイート", en: "03 / DEEP MODULATION SUITE" },
-    headline: {
-      jp: "静止しない音。すべてが有機的に絡み合うディープ・モジュレーション。",
-      en: "MUSIC IN CONTINUOUS MOTION."
-    },
-    subhead: {
-      jp: "3 LFO ＋ 2 MSEG ＋ 3 ModENV ＋ 18スロット Matrix。音に生き生きとした呼吸を与える。",
-      en: "Global-clock LFOs, 32-node Bezier MSEGs, rate-scaled Envelopes, and an 18-slot matrix."
-    },
-    desc: {
-      jp: "演奏停止中も位相を見失わない「グローバル・クロック」を採用した3基のLFO（Smooth／Delay付き）、最大32ノードの多点ベジェ曲線を描く2基のMSEG（13種プリセット）、そしてA/D/R全体を一括伸縮するSpeedノブ付きの3基のMod Envelope。これら12の変調ソースを、18スロットのMatrixからオシレーター・フィルター・エフェクトまで30以上の宛先へ縦横無尽にルーティング可能です。",
-      en: "A robust modulation architecture: 3 LFOs powered by a note-independent Global Clock for perfect voice phase alignment, 2 multi-segment envelope generators (up to 32 nodes with Bezier tension and 13 presets), and 3 Mod Envelopes with unified Speed scaling. Connect up to 12 sources across 18 slots to over 30 destinations via hierarchical popup menus with dynamic white-arc knob readouts."
-    },
-    badges: [
-      { text: "Global-Clock 3× LFOs", highlight: true },
-      { text: "32-Node Bezier 2× MSEGs", highlight: true },
-      { text: "3× Mod Envelopes with Speed", highlight: false },
-      { text: "18-Slot Modulation Matrix", highlight: true },
-      { text: "Sub-Menu Tree Selectors", highlight: false },
-      { text: "Smooth & Delay Controls", highlight: false }
-    ],
-    hasSubTabs: true,
-    subTabs: [
-      { id: "lfo", label: { jp: "3× LFO", en: "3× LFO" }, img: "screenshots/wavetable-lfo.jpg" },
-      { id: "mseg", label: { jp: "2× MSEG (32ノード)", en: "2× MSEG (32 Nodes)" }, img: "screenshots/wavetable-mseg.jpg" },
-      { id: "env", label: { jp: "3× ModENV", en: "3× Mod Envelope" }, img: "screenshots/wavetable-env.jpg" },
-      { id: "matrix", label: { jp: "18-Slot Matrix", en: "18-Slot Matrix" }, img: "screenshots/wavetable-matrix.jpg" }
-    ]
-  },
-  {
-    id: "color",
-    num: "04",
-    tabLabel: { jp: "COLOR", en: "COLOR" },
-    eyebrow: { jp: "04 / IR カラーエンジン ＆ SPARKLE ARP", en: "04 / COLOR IR ENGINE & SPARKLE ARP" },
-    headline: {
-      jp: "インパルス応答が宿す、結晶の輝きと未知のテクスチャー。",
-      en: "ADD TEXTURE. IMPRINT SPACE."
-    },
-    subhead: {
-      jp: "演奏したコードから音色IRを自動学習する「LEARN」機能と、高音域を彩るSparkle Arp。",
-      en: "IR-driven physical resonance with real-time chord learning and high-frequency sparkle layering."
-    },
-    desc: {
-      jp: "シンセサイザーの枠を超えた音響テクスチャーを付加するIRベースの音色ジェネレーター。Crystal Saw、Shimmer PWM、Metallic Barなど8種類のインパルス音色を搭載。さらに、鍵盤で押さえた和音の構成音を瞬時に解析して専用のIRを自動生成する「LEARN」機能を装備。高音域に煌めくアルペジオラインを薄くレイヤーする専用の「Sparkle Arp」も備えています。",
-      en: "An acoustic impulse-response tone generator featuring 8 calibrated IR types (Crystal Saw, Shimmer PWM, Harmonic Bell, Metallic Bar, etc.). The groundbreaking LEARN button analyses played chords in real time to generate an impulse response tuned precisely to your harmony. Paired with Sparkle Arp—a dedicated micro-arpeggiator that layers shimmering high-register patterns."
-    },
-    badges: [
-      { text: "8 Calibrated Tone IRs", highlight: true },
-      { text: "Chord 'LEARN' Engine", highlight: true },
-      { text: "Sparkle Arpeggiator", highlight: true },
-      { text: "Tilt & Spread Shaping", highlight: false },
-      { text: "Independent Sub Bus Bypass", highlight: false }
-    ],
-    img: "screenshots/wavetable-color.jpg"
-  },
-  {
-    id: "dyn",
-    num: "05",
-    tabLabel: { jp: "DYNAMICS", en: "DYNAMICS" },
-    eyebrow: { jp: "05 / 統合ダイナミクス・プロセッシング", en: "05 / INTEGRATED DYNAMICS ENGINE" },
-    headline: {
-      jp: "シンセの中で完成する。3バンドOTTと12バンドSoothe共鳴抑制。",
-      en: "PUNCH, POLISH, PERFECTION."
-    },
-    subhead: {
-      jp: "追加エフェクト不要。ミックスの最前線で鳴り響く圧倒的な音圧と、徹底的な耳障り成分の除去。",
-      en: "Mix-ready loudness and surgical harshness taming directly inside the synthesizer."
-    },
-    desc: {
-      jp: "外部プラグインをインサートすることなく、シンセ内部で完璧に音圧と質感を作り込める強力なダイナミクスセクション。低・中・高域を独立してアップワード（持ち上げ）＆ダウンワード（抑え込み）圧縮する「3バンド OTT」と、耳障りな不要ピーク共鳴を全自動検知して鎮める「12バンド Soothe」を標準搭載。主音とサブベースの個別ルーティングに対応し、芯のある低音を保ちながらトップエンドを極限まで押し出します。",
-      en: "Achieve commercial loudness and pristine spectral balance without reaching for third-party plugins. The 3-band OTT compressor delivers aggressive upward and downward dynamics across adjustable crossover bands with real-time visualizers. The 12-band Soothe engine dynamically ducks frequency spikes exceeding the local spectral average. Both modules feature independent OSC/SUB routing to keep the sub foundation clean."
-    },
-    badges: [
-      { text: "3-Band OTT Compressor", highlight: true },
-      { text: "12-Band Soothe Suppressor", highlight: true },
-      { text: "OSC / SUB Independent Busses", highlight: true },
-      { text: "Real-time Spectrum Metering", highlight: false },
-      { text: "Curated Style Presets", highlight: false }
-    ],
-    img: "screenshots/wavetable-dyn.jpg"
-  },
-  {
-    id: "fx",
-    num: "06",
-    tabLabel: { jp: "FX", en: "FX RACK" },
-    eyebrow: { jp: "06 / 並び替え自在の 4スロット FX ラック", en: "06 / REORDERABLE 4-SLOT FX RACK" },
-    headline: {
-      jp: "並び替え自在の4スロットラック。ローエンドの純度を守る独立設計。",
-      en: "FREEDOM IN EVERY CHAIN."
-    },
-    subhead: {
-      jp: "Chorus, Delay, Reverb, Amp。ヘッダーのドラッグで信号順序を直感的に再構築。",
-      en: "Drag-to-reorder cards with real-time animated visuals and dedicated sub-bass bypass."
-    },
-    desc: {
-      jp: "Chorus、Delay、Reverb、Amp（キャビネットシミュレーター）の4基のエフェクトを搭載。カードのヘッダーをドラッグするだけで、シグナルチェーンの順序を瞬時に並び替えられます。各エフェクトには動作を可視化するアニメーションビジュアルを完備。さらに、サブベースを空間エフェクトからバイパスする「SUBルーティング」により、濁りのないクリアな低域と広大な空間表現を両立します。",
-      en: "A versatile 4-slot modular rack: Chorus, Delay, Reverb, and Amp (cabinet simulation). Drag any card header to reorder the signal chain on the fly. Each card features real-time animated visuals reflecting parameter responses. Dedicated OSC / SUB bus routing enables the sub oscillator to bypass spatial effects entirely, preserving low-end clarity."
-    },
-    badges: [
-      { text: "Drag-and-Drop Reordering", highlight: true },
-      { text: "Chorus · Delay · Reverb · Amp", highlight: true },
-      { text: "Live Visual Waveforms", highlight: false },
-      { text: "Sub-Bass Isolation Routing", highlight: true },
-      { text: "Instant Card Presets", highlight: false }
-    ],
-    img: "screenshots/wavetable-fx.jpg"
-  },
-  {
-    id: "arp",
-    num: "07",
-    tabLabel: { jp: "ARP (NEW)", en: "ARP (NEW)" },
-    isNew: true,
-    eyebrow: { jp: "07 / アルペジエイター ＆ 16ステップシーケンサー（v1.1.0 新機能）", en: "07 / ARPEGGIATOR & 16-STEP SEQUENCER (NEW IN V1.1.0)" },
-    headline: {
-      jp: "幾何学から生まれるグルーヴ。25パターンとユークリッド幾何学リズム。",
-      en: "RHYTHM BORN FROM GEOMETRY."
-    },
-    subhead: {
-      jp: "32ステップ・ユークリッドレーダー、5段構成シーケンサー、82スケール量子化が解き放つ無限のポリリズム。",
-      en: "25 patterns, 32-step circular Euclidean radar, 5-tier sequencer, and 82-scale quantization."
-    },
-    desc: {
-      jp: "v1.1.0の目玉となるパフォーマンス・ハブ。Up/DownからBrownian Walk、Leapfrogまで網羅する25種類のアルペジオパターン、円形レーダーで幾何学的にリズムを構築する32ステップ・ユークリッドリズム、そしてLoop長（ドラッグ指定）・Velocity・Gate/Tie・Octave（-2〜+2）・Stepを独立制御する5段構成16ステップシーケンサーを完全統合。82種類のスケール量子化とヒューマナイズにより、単なるアルペジオを超えた音楽的シーケンスを生み出します。",
-      en: "The centerpiece of v1.1.0: a complete performance workstation. Choose from 25 arpeggiator patterns, sculpt polymetric pulses with the 32-step Euclidean rhythm generator and its circular radar HUD, or build intricate grooves on the 5-tier 16-step sequencer (independent loop markers, dynamic velocity, gate/tie duration, octave shifts). Backed by an 82-scale quantizer and humanization for expressive, living sequences."
-    },
-    badges: [
-      { text: "25 Arpeggiator Patterns", highlight: true },
-      { text: "32-Step Euclidean Radar", highlight: true },
-      { text: "5-Tier 16-Step Sequencer", highlight: true },
-      { text: "82 Musical Scales", highlight: true },
-      { text: "Human Vel & Time", highlight: false },
-      { text: "SyncRND Polymetric Evolution", highlight: true }
-    ],
-    img: "screenshots/wavetable-arp.jpg"
-  },
-  {
-    id: "config",
-    num: "08",
-    tabLabel: { jp: "CONFIG", en: "CONFIG" },
-    eyebrow: { jp: "08 / 設定 ＆ システムアーキテクチャ", en: "08 / GLOBAL CONFIG & ARCHITECTURE" },
-    headline: {
-      jp: "4Kディスプレイでも一切の妥協なし。10の色彩と自在なスケーリング。",
-      en: "YOUR WORKFLOW. YOUR VIEW."
-    },
-    subhead: {
-      jp: "75%〜200%スケーラブルGUI、10色のUIテーマ、そして完全可視化されたシグナルフロー。",
-      en: "10 high-contrast vector color themes, 75%–200% sharp GUI scaling, and live signal architecture."
-    },
-    desc: {
-      jp: "あらゆる作業環境とディスプレイ解像度に最適化。75%から200%までアスペクト比を保ったまま滑らかにリサイズ可能な完全ベクター描画GUIを採用し、HiDPI / 4K環境でもカミソリのようにシャープな視認性を維持。Midnight、Sakura、Vaporwave、Arcticなど10種類のカラーテーマが全11タブ・ノブ・メーターへ即時反映。オシレーターからリミッターまでの全経路を把握できるシグナルフロー図も備えています。",
-      en: "Precision tailoring for your studio workspace. A fully vector-rendered interface scales seamlessly from 75% to 200% with fixed aspect ratio, delivering pin-sharp graphics on 4K / Retina displays. Choose between 10 dynamic color themes (Midnight, Sakura, Vaporwave, Arctic, etc.) that adapt across all 11 tabs, dials, and scopes. Complete with a live signal-flow diagram tracing your routing from source to master limiter."
-    },
-    badges: [
-      { text: "75%–200% Scalable Vector GUI", highlight: true },
-      { text: "10 Dynamic Color Themes", highlight: true },
-      { text: "Live Signal-Flow Diagram", highlight: true },
-      { text: "Source Smoothing Filter", highlight: false },
-      { text: "Master Pitch & Scale Sync", highlight: false }
-    ],
-    img: "screenshots/wavetable-config.jpg"
-  }
-];
-
-function App() {
-  const [lang, setLang] = React.useState(() => {
-    return localStorage.getItem("otodesk-lang") || localStorage.getItem("otodesk_lang") || "jp";
-  });
-  const updateLang = (newLang) => {
-    setLang(newLang);
-    try {
-      localStorage.setItem("otodesk-lang", newLang);
-      localStorage.setItem("otodesk_lang", newLang);
-    } catch (e) {}
-  };
-  const [activeTabId, setActiveTabId] = React.useState("main");
-  const [activeSubTab, setActiveSubTab] = React.useState({});
-
-  const activeTab = TAB_DATA.find((t) => t.id === activeTabId) || TAB_DATA[0];
-
-  const handleSubTabChange = (tabId, subId) => {
-    setActiveSubTab((prev) => ({ ...prev, [tabId]: subId }));
-  };
-
-  const currentImg = activeTab.hasSubTabs
-    ? (activeTab.subTabs.find((s) => s.id === (activeSubTab[activeTab.id] || activeTab.subTabs[0].id)) || activeTab.subTabs[0]).img
-    : activeTab.img;
-
-  return (
-    <div>
-      {/* NAVIGATION */}
-      <header className="site-nav">
-        <a href="index.html" className="nav-brand">
-          <div className="nav-brand-dot"></div>
-          <span className="nav-brand-name">OTODESK</span>
-          <span className="nav-brand-sub">/ WAVETABLE</span>
-        </a>
-        <div className="nav-actions">
-          <button
-            className="lang-toggle"
-            onClick={() => updateLang(lang === "jp" ? "en" : "jp")}
-            aria-label="Toggle language"
-          >
-            <span className={lang === "jp" ? "active" : ""}>JP</span>
-            <span>/</span>
-            <span className={lang === "en" ? "active" : ""}>EN</span>
-          </button>
-          <a href="index.html" className="nav-back">
-            ← {lang === "jp" ? "TOPへ戻る" : "Back to Home"}
+  <!-- ===================================================================== -->
+  <!-- TWO-TIER PRECISION HEADER (OTODESK GLOBAL NAV + WAVETABLE SUB-NAV)   -->
+  <!-- ===================================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest border-b border-surface-container-highest">
+    <div class="h-28 w-full">
+      <!-- Top Bar: Global Site Navigation -->
+      <div class="h-16 border-b border-surface-container-highest px-gutter lg:px-margin-lg flex items-center justify-between">
+        <div class="flex items-center gap-space-lg">
+          <a class="flex items-center gap-space-sm group" href="index.html">
+            <img alt="OTODESK Logo" class="h-8 w-8 object-contain transition-transform duration-300 group-hover:rotate-45" src="assets/circle-logo-white.png" />
+            <span class="font-headline-sm text-headline-sm uppercase tracking-tight text-on-surface group-hover:text-primary transition-colors font-bold">OTODESK</span>
           </a>
+          <nav class="hidden md:flex items-center gap-space-md ml-space-md">
+            <a class="font-label-lg text-label-lg uppercase text-primary font-bold transition-colors" href="index.html#plugins">Plugins</a>
+            <a class="font-label-lg text-label-lg uppercase text-on-surface-variant hover:text-on-surface transition-colors" href="sound.html">Sound</a>
+            <a class="font-label-lg text-label-lg uppercase text-on-surface-variant hover:text-on-surface transition-colors" href="legacy.html">Legacy</a>
+            <a class="font-label-lg text-label-lg uppercase text-on-surface-variant hover:text-on-surface transition-colors" href="https://note.com/pain_modulation" target="_blank" rel="noopener noreferrer">Blog</a>
+            <a class="font-label-lg text-label-lg uppercase text-on-surface-variant hover:text-on-surface transition-colors" href="about.html">About</a>
+          </nav>
         </div>
-      </header>
 
-      {/* HERO SECTION */}
-      <section className="hero">
-        <div className="hero-meta">
-          <div className="hero-badge">
-            <div className="hero-badge-pulse"></div>
-            VST3 · COMING SOON
+        <div class="flex items-center gap-space-sm sm:gap-space-md">
+          <!-- JP / EN Language Switcher -->
+          <div class="otodesk-lang-switcher inline-flex items-center border border-surface-container-highest bg-surface-container-low p-0.5 text-xs font-label-md select-none" role="group" aria-label="Language Switcher">
+            <button type="button" data-set-lang="ja" class="otodesk-lang-btn px-2.5 py-1 bg-on-surface text-surface font-bold transition-colors cursor-pointer">JP</button>
+            <button type="button" data-set-lang="en" class="otodesk-lang-btn px-2.5 py-1 text-secondary hover:text-on-surface transition-colors cursor-pointer">EN</button>
           </div>
-          <span className="hero-version">VERSION 1.1.0</span>
-        </div>
-
-        <h1 className="hero-headline">WAVETABLE</h1>
-
-        <div className="hero-subheadline">
-          {lang === "jp"
-            ? "これは怪物（モンスター）かもしれない"
-            : "THIS MIGHT BE A MONSTER."}
-        </div>
-
-        <p className="hero-paragraph">
-          {lang === "jp"
-            ? "1つのテーブルから19モード×3段のMorphスロットが極限のスペクトル変調を生み出す。数式波形生成器「Formula Generator」、3バンドOTTと12バンドSootheダイナミクス、IRカラーエンジン、そしてv1.1.0で新設された幾何学ユークリッドリズム搭載のARPタブ。妥協なき音響設計と直感的なインターフェースが融合した、モンスターシンセサイザー。"
-            : "A single oscillator with three independent 19-mode Morph slots unlocks unprecedented harmonic transformations. Packed with an integrated mathematical Formula Generator, 3-band OTT and 12-band Soothe dynamics, an IR-driven Color engine, and the all-new Euclidean Arpeggiator suite in v1.1.0. Uncompromising DSP power meets modern, fast modular control."}
-        </p>
-
-        <div className="hero-buttons">
-          <span className="btn-disabled">
-            Download (Coming Soon)
-          </span>
-          <span className="btn-disabled">
-            GitHub Source (Private)
-          </span>
-          <a href="index.html#gallery" className="btn-ghost">
-            {lang === "jp" ? "全プラグイン一覧を見る" : "Browse All Plugins"} →
+          <a class="hidden sm:flex font-label-md text-label-md uppercase px-space-sm py-1.5 bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors items-center gap-1.5" href="index.html#plugin-05">
+            <span class="material-symbols-outlined text-[15px]">arrow_back</span>
+            <span data-i18n-ja="プラグイン一覧" data-i18n-en="ALL PLUGINS">プラグイン一覧</span>
           </a>
+          <span class="font-label-md text-label-md uppercase px-space-sm py-1.5 bg-surface-container-high text-secondary flex items-center gap-space-xs font-bold cursor-not-allowed select-none">
+            <span class="material-symbols-outlined text-[15px]">schedule</span>
+            <span>COMING SOON...</span>
+            <span class="bg-primary text-on-primary px-1 py-0.5 text-[9px] font-bold">FREE</span>
+          </span>
         </div>
+      </div>
 
-        {/* HERO PREVIEW */}
-        <div className="hero-preview">
-          <div className="hero-preview-bar">
-            <span>WAVETABLE v1.1.0 // MAIN INTERFACE PREVIEW</span>
-            <span>1180 × 800 PX · VECTOR RENDERED</span>
-          </div>
-          <img src="screenshots/wavetable-main.jpg" alt="Wavetable Main Interface" />
+      <!-- Bottom Sub-Navigation Bar: Section Anchors -->
+      <div class="h-12 bg-surface-container-low px-gutter lg:px-margin-lg flex items-center justify-between overflow-x-auto no-scrollbar">
+        <nav class="flex items-center gap-space-lg h-full whitespace-nowrap">
+          <a class="font-label-md text-label-md uppercase text-primary font-bold border-b-2 border-primary h-full flex items-center transition-colors" href="#overview">01 // Overview</a>
+          <a class="font-label-md text-label-md uppercase text-on-surface-variant hover:text-on-surface h-full flex items-center transition-colors" href="#chassis-simulator">02 // 12-View GUI Deck</a>
+          <a class="font-label-md text-label-md uppercase text-on-surface-variant hover:text-on-surface h-full flex items-center transition-colors" href="#feature-highlights">03 // Feature Highlights</a>
+          <a class="font-label-md text-label-md uppercase text-on-surface-variant hover:text-on-surface h-full flex items-center transition-colors" href="#dsp-architecture">04 // DSP Architecture</a>
+          <a class="font-label-md text-label-md uppercase text-on-surface-variant hover:text-on-surface h-full flex items-center transition-colors" href="#video-showcase">05 // Video Demo</a>
+          <a class="font-label-md text-label-md uppercase text-on-surface-variant hover:text-on-surface h-full flex items-center transition-colors" href="#function-guide">06 // Function Guide</a>
+          <a class="font-label-md text-label-md uppercase text-on-surface-variant hover:text-on-surface h-full flex items-center transition-colors" href="#specs">07 // System Specs</a>
+        </nav>
+        <div class="hidden lg:flex items-center gap-space-sm pl-space-md shrink-0">
+          <span class="font-label-sm text-label-sm uppercase text-tertiary">BUILD TARGET:</span>
+          <span class="font-label-sm text-label-sm uppercase bg-surface-container px-space-xs py-0.5 text-on-surface font-bold">ABLETON LIVE 11/12 // WIN 64-BIT</span>
         </div>
-      </section>
-
-      {/* INTERACTIVE TAB SHOWCASE (ABLETON STYLE) */}
-      <section className="section-wrap">
-        <div className="section-eyebrow">
-          // {lang === "jp" ? "機能別 インタラクティブ・ツアー" : "FUNCTIONAL TOUR & MODULES"}
-        </div>
-        <h2 className="section-heading">
-          {lang === "jp"
-            ? "8つのモジュール。それぞれの美学と圧倒的な音響。"
-            : "Eight Powerful Modules. One Unified Instrument."}
-        </h2>
-
-        {/* TAB CONTROLS */}
-        <div className="tab-navigator">
-          {TAB_DATA.map((tab) => (
-            <button
-              key={tab.id}
-              className={`tab-btn ${activeTabId === tab.id ? "active" : ""}`}
-              onClick={() => setActiveTabId(tab.id)}
-            >
-              <span>{tab.num}</span>
-              <span>{tab.tabLabel[lang]}</span>
-              {tab.isNew && <span className="tab-tag-new">NEW</span>}
-            </button>
-          ))}
-        </div>
-
-        {/* TAB PANEL */}
-        <div className="tab-panel">
-          <div className="panel-header">
-            <div className="panel-meta">{activeTab.eyebrow[lang]}</div>
-            <h3 className="panel-catchphrase">{activeTab.headline[lang]}</h3>
-            <p className="panel-desc">{activeTab.desc[lang]}</p>
-
-            {/* BADGES */}
-            <div className="badge-group">
-              {activeTab.badges.map((b, idx) => (
-                <span
-                  key={idx}
-                  className={`pill-badge ${b.highlight ? "highlight" : ""}`}
-                >
-                  {b.text}
-                </span>
-              ))}
-            </div>
-
-            {/* SUB TABS IF MULTI-IMAGE */}
-            {activeTab.hasSubTabs && (
-              <div className="sub-tabs">
-                {activeTab.subTabs.map((st) => (
-                  <button
-                    key={st.id}
-                    className={`sub-tab-btn ${(activeSubTab[activeTab.id] || activeTab.subTabs[0].id) === st.id ? "active" : ""}`}
-                    onClick={() => handleSubTabChange(activeTab.id, st.id)}
-                  >
-                    {st.label[lang]}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* SCREENSHOT IMAGE */}
-          <div className="panel-image-wrap">
-            <img src={currentImg} alt={activeTab.headline[lang]} />
-          </div>
-        </div>
-      </section>
-
-      {/* CORE ARCHITECTURE HIGHLIGHTS */}
-      <section className="section-wrap" style={{ paddingTop: 0 }}>
-        <div className="section-eyebrow">
-          // {lang === "jp" ? "独自アーキテクチャの強み" : "CORE ARCHITECTURAL HIGHLIGHTS"}
-        </div>
-        <h2 className="section-heading">
-          {lang === "jp"
-            ? "妥協なき音質と、音楽制作を加速する先端機能。"
-            : "Engineered for Sound Quality, Built for Inspiration."}
-        </h2>
-
-        <div className="inno-grid">
-          <div className="inno-card">
-            <div className="inno-num">01 / INTELLIGENT DESIGN</div>
-            <div className="inno-title">{lang === "jp" ? "1-Click GENERATE ボタン" : "1-Click Sound Generator"}</div>
-            <div className="inno-desc">
-              {lang === "jp"
-                ? "Bass、Brass、Leads、Pads、Plucksなど7カテゴリから、アコースティック原則に則った即戦力サウンドを1クリックで自動合成。音量バランスや位相の破綻がありません。"
-                : "Generate production-grade patches across 7 instrument categories with disciplined acoustic safeguards for mono low-end and sweet-spot OTT bounds."}
-            </div>
-          </div>
-
-          <div className="inno-card">
-            <div className="inno-num">02 / MATHEMATICAL SYNTHESIS</div>
-            <div className="inno-title">{lang === "jp" ? "数式波形生成器 (Formula Generator)" : "Formula Math Generator"}</div>
-            <div className="inno-desc">
-              {lang === "jp"
-                ? "三項演算子（? :）や比較・論理式に対応した数式パーサー。4ステートのMODスロットにより変調を数式に動的結合し、独自のWavetableをリアルタイムに生成・保存できます。"
-                : "Create custom wavetables using math expressions with ternary logic, conditional operators, and 4-state MOD injection slots with real-time waveform scope export."}
-            </div>
-          </div>
-
-          <div className="inno-card">
-            <div className="inno-num">03 / TRANSIENT PROTECTION</div>
-            <div className="inno-title">{lang === "jp" ? "マイクロ・クロスフェード デクリック" : "Zero-Click Micro-Crossfading"}</div>
-            <div className="inno-desc">
-              {lang === "jp"
-                ? "ノートオン時、波形周期境界、およびアルペジオステップの切り替わりにレイテンシーゼロの微小クロスフェードを適用。アタックの鋭さを損なわずに不快なクリックを完全排除。"
-                : "Zero-latency micro-crossfades across note attacks, cycle transitions, and arp steps eliminate harsh clicks while maintaining razor-sharp transient bite."}
-            </div>
-          </div>
-
-          <div className="inno-card">
-            <div className="inno-num">04 / MUSICAL HARMONY</div>
-            <div className="inno-title">{lang === "jp" ? "82スケール クオンタイザー" : "82 Musical Scale Quantizer"}</div>
-            <div className="inno-desc">
-              {lang === "jp"
-                ? "西洋音階、ペンタトニック、日本伝統音階（平調子・陰旋・岩戸等）、対称音階を完備。マスターピッチとアルペジオノートが選択した音階へ正確にリアルタイム吸着します。"
-                : "Snaps master pitch and arpeggiated melodies to 82 global scales—including traditional Japanese scales, symmetric modes, and chord tones—with live note mapping."}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* PARAMETER & SIGNAL FLOW SPECS */}
-      <section className="section-wrap" style={{ paddingTop: 0 }}>
-        <div className="section-eyebrow">
-          // {lang === "jp" ? "仕様 ＆ シグナルフロー" : "SPECIFICATIONS & SIGNAL ARCHITECTURE"}
-        </div>
-        <h2 className="section-heading">
-          {lang === "jp" ? "システム・スペック リファレンス" : "Technical Specifications"}
-        </h2>
-
-        <table className="specs-table">
-          <thead>
-            <tr>
-              <th>{lang === "jp" ? "モジュール" : "MODULE"}</th>
-              <th>{lang === "jp" ? "仕様・パラメーター" : "SPECIFICATION"}</th>
-              <th>{lang === "jp" ? "概要・詳細" : "DETAILS"}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Wavetable OSC</td>
-              <td>1 WT OSC + 3 Morph Slots × 19 Modes</td>
-              <td>13 Factory Tables, Formula Generator (Math Synth), 12-Voice Unison (+3.5dB Boost), FM Modulation</td>
-            </tr>
-            <tr>
-              <td>Sub Oscillator</td>
-              <td>Sine / Saw / Pulse / Triangle</td>
-              <td>Dedicated Level, Pitch, and independent bus routing to bypass spatial effects and coloring</td>
-            </tr>
-            <tr>
-              <td>Dual Filter</td>
-              <td>Dual Multi-Mode Filter (A / B)</td>
-              <td>9 Types (LPF/HPF/BPF/Notch/Comb/Ladder/Vowel/Comb+/Phaser), Serial/Parallel routing, 12/24dB, Dedicated ADSR</td>
-            </tr>
-            <tr>
-              <td>Modulation</td>
-              <td>3 LFO + 2 MSEG + 3 ModENV + 18-Slot Matrix</td>
-              <td>Global-Clock LFOs (Smooth/Delay), 32-node Bezier MSEGs with 13 presets, ModENV with Speed scaling, 12 src × 30+ dst</td>
-            </tr>
-            <tr>
-              <td>Color Engine</td>
-              <td>IR-Based Tone Generator + Sparkle Arp</td>
-              <td>8 Impulse Responses (Crystal, Metallic, Shimmer, etc.), Chord LEARN feature, High-frequency Sparkle Arp</td>
-            </tr>
-            <tr>
-              <td>Dynamics</td>
-              <td>3-Band OTT + 12-Band Soothe</td>
-              <td>Upward/Downward multiband compression, real-time resonance ducking, OSC/SUB independent routing</td>
-            </tr>
-            <tr>
-              <td>FX Rack</td>
-              <td>Reorderable 4-Slot Rack</td>
-              <td>Chorus, Delay, Reverb, Amp (Cabinet Sim), Drag-to-reorder, live visuals, Sub-bass isolation</td>
-            </tr>
-            <tr>
-              <td>Arpeggiator (v1.1.0)</td>
-              <td>25 Arp Patterns + 32-Step Euclidean + 16-Step Seq</td>
-              <td>Euclidean radar HUD, 5-tier 16-step sequencer (Loop/Vel/Gate/Tie/Oct), 82 scales, Human Vel/Time</td>
-            </tr>
-            <tr>
-              <td>System & GUI</td>
-              <td>JUCE 8 / Vector UI</td>
-              <td>75%–200% scalable interface, 10 color themes (Midnight, Sakura, Vaporwave, etc.), 1-Click GENERATE</td>
-            </tr>
-          </tbody>
-        </table>
-
-        {/* ASCII FLOW DIAGRAM */}
-        <div className="flow-card">
-<span className="flow-highlight">[SIGNAL ARCHITECTURE]</span>
-
-WT OSC  ──► <span className="flow-highlight">[3× Morph A/B/C]</span> ──► [Dist / Shaper] ──► <span className="flow-highlight">[Dual Filter A/B]</span> ──► [Color IR] ───────┐
-Sub OSC ──────────────────────────────────────────────────────────────────────────┘ (OSC / SUB Bus)
-                                                                                          │
-                                                                                          ▼
-[Master Out] ◄── [Limiter] ◄── [Gain] ◄── <span className="flow-highlight">[4-Slot FX Rack]</span> ◄── <span className="flow-highlight">[DYN: OTT + Soothe]</span>
-                                               (Chorus/Delay/Reverb/Amp)     (3-Band + 12-Band)
-        </div>
-      </section>
-
-      {/* FOOTER */}
-      <footer className="site-footer">
-        <div className="footer-links">
-          <a href="index.html">TOP</a>
-          <a href="index.html#gallery">PLUGINS</a>
-          <a href="https://github.com/OTODESK4193" target="_blank" rel="noreferrer">GITHUB</a>
-        </div>
-        <div style={{ marginBottom: 8 }}>
-          WAVETABLE — Research-Grade Polyphonic Wavetable Synthesizer for Windows / VST3
-        </div>
-        <div style={{ color: "var(--dim)" }}>
-          Built with JUCE 8 · Licensed under GNU AGPLv3 · Developed by @kijyoumusic (OTODESK)
-        </div>
-      </footer>
+      </div>
     </div>
-  );
-}
+  </header>
 
-ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT                                                          -->
+  <!-- ===================================================================== -->
+  <main class="w-full pt-28 bg-surface" id="overview">
+    <div class="flex flex-col w-full selection:bg-primary selection:text-on-primary font-body-md text-on-surface">
 
-</script>
+      <!-- 01. TELEMETRY & HARDWARE STRIP -->
+      <section class="w-full bg-surface-container-low px-gutter lg:px-margin-lg py-space-sm border-b border-surface-container-high">
+        <div class="flex flex-wrap items-center justify-between gap-space-sm font-label-sm text-label-sm uppercase">
+          <div class="flex items-center gap-space-sm">
+            <span class="font-bold text-on-surface">WAVETABLE V1.1.3</span>
+            <span class="bg-primary text-on-primary px-space-xs py-0.5 font-bold">FREE // COMING SOON</span>
+          </div>
+          <div class="flex items-center gap-space-md text-tertiary overflow-x-auto no-scrollbar whitespace-nowrap">
+            <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-primary inline-block"></span> 3-STAGE MORPH × 19 MODES</span>
+            <span>DUAL 12-TYPE LOG FILTER</span>
+            <span>COLOR IR + OTT + 12-BAND SOOTHE</span>
+            <span class="text-on-surface font-bold bg-surface-container px-space-xs py-0.5">WINDOWS 10/11 // ABLETON LIVE</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. HERO DISPLAY SECTION -->
+      <section class="w-full bg-surface px-gutter lg:px-margin-lg pt-space-lg pb-space-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-margin items-start">
+
+          <!-- Left Column: Brutal Typography & Japanese Collision -->
+          <div class="lg:col-span-8 flex flex-col gap-space-md">
+            <div class="flex flex-wrap items-center gap-space-xs font-label-md text-label-md uppercase">
+              <span class="bg-on-surface text-on-primary px-space-sm py-1 font-bold">100% FREE // AGPLv3</span>
+              <span class="bg-primary text-on-primary px-space-sm py-1 font-bold">11 TABS + FORMULA GENERATOR</span>
+              <span class="bg-surface-container px-space-sm py-1 text-on-surface-variant font-bold">ABLETON LIVE // WINDOWS ONLY</span>
+            </div>
+
+            <div class="flex flex-col">
+              <span class="font-label-sm text-label-sm text-tertiary uppercase">POLYPHONIC WAVETABLE SYNTHESIZER WITH FORMULA GENERATOR &amp; COLOR IR</span>
+              <h1 class="font-headline-xl text-4xl sm:text-headline-xl uppercase tracking-tighter text-on-surface mt-space-xs leading-none font-extrabold">
+                WAVETABLE
+              </h1>
+            </div>
+
+            <!-- Japanese Raw Contrast Bar -->
+            <div class="bg-surface-container p-space-lg flex flex-col gap-space-md border-l-4 border-primary">
+              <div class="font-headline-lg text-2xl sm:text-3xl md:text-4xl tracking-tight text-on-surface leading-tight font-extrabold">
+                <span class="bg-primary text-on-primary px-space-sm py-1 font-extrabold inline-block"
+                      data-i18n-ja="これは怪物（モンスター）かもしれない"
+                      data-i18n-en="This Might Just Be a Monster.">これは怪物（モンスター）かもしれない</span><br />
+                <span class="inline-block mt-2 text-xl sm:text-2xl md:text-3xl text-on-surface font-extrabold"
+                      data-i18n-ja="波形が語る、無限の音色進化。"
+                      data-i18n-en="Infinite Timbral Evolution Spoken Through Waveforms.">波形が語る、無限の音色進化。</span>
+              </div>
+              <p class="font-body-lg text-sm sm:text-base text-on-surface-variant leading-relaxed max-w-3xl"
+                 data-i18n-ja="3段×19モードの超絶Morphとリアルタイム数式波形生成器（Formula Generator）を核に、対数スケール刷新の12種デュアルフィルター、32ステップ・ユークリッド×5段16ステップシーケンサー、IR音色生成「Color」、3バンドOTT＋12バンドSoothe、1クリックGENERATEを1台に集約。"
+                 data-i18n-en="Built around 3 independent 19-mode Morph slots and a real-time Formula Generator — uniting dual 12-type logarithmic filters, a 32-step Euclidean + 5-tier 16-step sequencer, IR-based Color engine, 3-band OTT + 12-band Soothe, and 1-click GENERATE.">
+                3段×19モードの超絶Morphとリアルタイム数式波形生成器（Formula Generator）を核に、対数スケール刷新の12種デュアルフィルター、32ステップ・ユークリッド×5段16ステップシーケンサー、IR音色生成「Color」、3バンドOTT＋12バンドSoothe、1クリックGENERATEを1台に集約。
+              </p>
+            </div>
+
+            <!-- Feature Micro-Metrics Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-space-xs pt-space-xs font-label-md text-label-md uppercase">
+              <div class="bg-surface-container-low p-space-sm border border-surface-container-high">
+                <span class="text-tertiary block font-label-sm text-label-sm">OSCILLATOR</span>
+                <span class="text-on-surface font-bold text-headline-sm font-headline-sm">3-Morph × 19</span>
+                <span class="text-primary text-label-sm block font-bold">20 TABLES + FORMULA</span>
+              </div>
+              <div class="bg-surface-container-low p-space-sm border border-surface-container-high">
+                <span class="text-tertiary block font-label-sm text-label-sm">DUAL FILTER</span>
+                <span class="text-on-surface font-bold text-headline-sm font-headline-sm">12 Log Types</span>
+                <span class="text-tertiary text-label-sm block">TRUE LOG 20HZ–20KHZ</span>
+              </div>
+              <div class="bg-surface-container-low p-space-sm border border-surface-container-high">
+                <span class="text-tertiary block font-label-sm text-label-sm">ARP &amp; SEQ</span>
+                <span class="text-on-surface font-bold text-headline-sm font-headline-sm">32 Euclid + 16</span>
+                <span class="text-primary text-label-sm block font-bold">25 PATTERNS / 82 SCALES</span>
+              </div>
+              <div class="bg-surface-container-low p-space-sm border border-surface-container-high">
+                <span class="text-tertiary block font-label-sm text-label-sm">COLOR &amp; DYN</span>
+                <span class="text-on-surface font-bold text-headline-sm font-headline-sm">IR + OTT/Soothe</span>
+                <span class="text-primary text-label-sm block font-bold">28 EMBEDDED PRESETS</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: FREE Acquisition Module (Coming Soon + Embedded Guide Jump) -->
+          <div class="lg:col-span-4 flex flex-col bg-surface-container-lowest p-space-md shadow-md border border-surface-container-highest">
+            <div class="flex items-center justify-between pb-space-sm bg-surface-container-low p-space-sm">
+              <span class="font-label-sm text-label-sm uppercase font-bold text-on-surface">DIRECT DISTRIBUTION</span>
+              <span class="font-label-sm text-label-sm uppercase bg-primary text-on-primary px-space-xs py-0.5 font-bold">OPEN SOURCE // AGPLv3</span>
+            </div>
+
+            <div class="py-space-md flex flex-col gap-space-xs">
+              <div class="flex items-baseline gap-space-sm">
+                <span class="font-headline-xl text-headline-xl text-primary tracking-tighter leading-none font-extrabold">FREE</span>
+                <span class="font-label-lg text-label-lg uppercase text-on-surface font-bold"
+                      data-i18n-ja="¥0 // 完全無料配布予定"
+                      data-i18n-en="$0 // 100% FREE RELEASE">¥0 // 完全無料配布予定</span>
+              </div>
+              <span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wide"
+                    data-i18n-ja="ABLETON LIVE 11/12 動作確認済み // WINDOWS 10/11 64-BIT"
+                    data-i18n-en="VERIFIED ON ABLETON LIVE 11/12 // WINDOWS 10/11 64-BIT">
+                ABLETON LIVE 11/12 動作確認済み // WINDOWS 10/11 64-BIT
+              </span>
+            </div>
+
+            <div class="flex flex-col gap-space-xs">
+              <button disabled class="w-full bg-surface-container-highest text-secondary py-space-md font-label-lg text-label-lg uppercase font-bold tracking-wider flex items-center justify-center gap-space-sm cursor-not-allowed select-none border border-outline-variant/40">
+                <span class="material-symbols-outlined text-lg">schedule</span>
+                COMING SOON... // FREE RELEASE
+              </button>
+              <a href="#function-guide" class="w-full bg-on-surface hover:bg-primary text-surface py-space-sm font-label-md text-label-md uppercase font-bold tracking-wide flex items-center justify-center gap-space-xs transition-colors cursor-pointer">
+                <span class="material-symbols-outlined text-sm">menu_book</span>
+                <span data-i18n-ja="かんたん機能ガイドを読む（ページ内埋め込み）" data-i18n-en="READ EMBEDDED FUNCTION GUIDE">かんたん機能ガイドを読む（ページ内埋め込み）</span>
+              </a>
+              <a href="wavetable-guide.html" target="_blank" rel="noopener noreferrer" class="w-full bg-surface-container hover:bg-surface-container-high text-on-surface py-space-sm font-label-md text-label-md uppercase font-bold tracking-wide flex items-center justify-center gap-space-xs transition-colors cursor-pointer">
+                <span class="material-symbols-outlined text-sm">open_in_new</span>
+                <span data-i18n-ja="ガイドを別タブでフル表示する" data-i18n-en="OPEN FULL GUIDE IN NEW TAB">ガイドを別タブでフル表示する</span>
+              </a>
+            </div>
+
+            <!-- System Specs Checklist -->
+            <div class="mt-space-md pt-space-md bg-surface-container-low p-space-sm flex flex-col gap-space-xs font-label-sm text-label-sm uppercase text-tertiary border border-surface-container-high">
+              <div class="flex items-center justify-between">
+                <span>PRICE / LICENSE:</span>
+                <span class="text-primary font-bold">FREE (AGPLv3)</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span>TARGET DAW:</span>
+                <span class="text-on-surface font-bold" data-i18n-ja="ABLETON LIVE 11 / 12 動作確認済" data-i18n-en="ABLETON LIVE 11 / 12 VERIFIED">ABLETON LIVE 11 / 12 動作確認済</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span>OS PLATFORM:</span>
+                <span class="text-on-surface font-bold">WINDOWS 10 / 11 (64-BIT)</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span>FORMAT / TABS:</span>
+                <span class="text-on-surface font-bold">VST3 / STANDALONE (11 TABS)</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span>VERSION / SCALING:</span>
+                <span class="text-primary font-bold">v1.1.3 // 75% – 200% + 10 THEMES</span>
+              </div>
+            </div>
+
+            <!-- Editorial Stamp -->
+            <div class="mt-space-sm p-space-xs bg-surface text-center font-label-sm text-label-sm uppercase text-tertiary tracking-widest border border-surface-container">
+              +++ BASSSYNTH LOW END × MODULATION-FIRST MONSTER GUI +++
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 03. INTERACTIVE 12-VIEW HARDWARE RACK INSPECTOR (ALL 11 TABS + FORMULA EDITOR) -->
+      <section class="w-full bg-surface-container-lowest px-gutter lg:px-margin-lg py-space-md border-t border-b border-surface-container-high scroll-mt-28" id="chassis-simulator">
+        <!-- Rack Shell Header -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-space-xs mb-space-xs">
+          <div class="flex items-baseline gap-space-sm">
+            <span class="flex items-center gap-1.5 font-label-sm text-label-sm uppercase text-primary font-bold">
+              <span class="w-2 h-2 bg-primary"></span> INTERACTIVE DECK
+            </span>
+            <h2 class="font-headline-md text-xl sm:text-2xl uppercase tracking-tight text-on-surface font-bold">
+              WAVETABLE v1.1.3 12-VIEW WORKSTATION DECK
+            </h2>
+          </div>
+          <div class="flex items-center gap-space-xs font-label-sm text-label-sm uppercase">
+            <span class="bg-surface-container px-space-sm py-0.5 font-bold">11 FUNCTION TABS + FORMULA EDITOR</span>
+            <span class="bg-surface-container-high px-space-sm py-0.5 text-primary font-bold">CLICK TABS TO SWITCH VIEW</span>
+          </div>
+        </div>
+
+        <!-- MAIN HARDWARE RACK FRAME -->
+        <div class="w-full bg-inverse-surface text-inverse-on-surface p-space-sm sm:p-space-md shadow-xl border border-on-surface" id="rack-deck-frame">
+          <!-- Top Metal Frame Ribbon + 12 Interactive Tab Buttons -->
+          <div class="flex flex-col gap-2 pb-space-xs bg-surface-container-highest/10 px-space-sm py-2 mb-space-sm font-label-sm text-label-sm uppercase text-tertiary-fixed border-b border-white/10">
+            <div class="flex flex-wrap items-center justify-between gap-space-xs">
+              <div class="flex items-center gap-space-sm">
+                <span class="bg-primary text-on-primary px-space-xs py-0.5 font-bold">WAVETABLE v1.1.3</span>
+                <span class="text-inverse-on-surface font-bold hidden sm:inline" id="deck-tab-subtitle">VIEW 01 // MAIN: OSCILLATOR, 3-STAGE MORPH &amp; 12-VOICE UNISON</span>
+              </div>
+              <span class="text-[10px] text-primary font-bold tracking-wider">12 VIEWS AVAILABLE</span>
+            </div>
+            <!-- 12 View Tab Buttons -->
+            <div class="flex flex-wrap items-center gap-1" id="gui-tab-buttons">
+              <button type="button" data-tab="main" class="gui-tab-btn px-2 py-1 bg-primary text-on-primary font-bold uppercase transition-colors cursor-pointer">01 MAIN</button>
+              <button type="button" data-tab="filter" class="gui-tab-btn px-2 py-1 bg-white/10 hover:bg-white/20 text-inverse-on-surface font-bold uppercase transition-colors cursor-pointer">02 FILTER</button>
+              <button type="button" data-tab="arp" class="gui-tab-btn px-2 py-1 bg-white/10 hover:bg-white/20 text-inverse-on-surface font-bold uppercase transition-colors cursor-pointer">03 ARP</button>
+              <button type="button" data-tab="color" class="gui-tab-btn px-2 py-1 bg-white/10 hover:bg-white/20 text-inverse-on-surface font-bold uppercase transition-colors cursor-pointer">04 COLOR</button>
+              <button type="button" data-tab="dyn" class="gui-tab-btn px-2 py-1 bg-white/10 hover:bg-white/20 text-inverse-on-surface font-bold uppercase transition-colors cursor-pointer">05 DYN</button>
+              <button type="button" data-tab="fx" class="gui-tab-btn px-2 py-1 bg-white/10 hover:bg-white/20 text-inverse-on-surface font-bold uppercase transition-colors cursor-pointer">06 FX</button>
+              <button type="button" data-tab="lfo" class="gui-tab-btn px-2 py-1 bg-white/10 hover:bg-white/20 text-inverse-on-surface font-bold uppercase transition-colors cursor-pointer">07 LFO</button>
+              <button type="button" data-tab="mseg" class="gui-tab-btn px-2 py-1 bg-white/10 hover:bg-white/20 text-inverse-on-surface font-bold uppercase transition-colors cursor-pointer">08 MSEG</button>
+              <button type="button" data-tab="env" class="gui-tab-btn px-2 py-1 bg-white/10 hover:bg-white/20 text-inverse-on-surface font-bold uppercase transition-colors cursor-pointer">09 ENV</button>
+              <button type="button" data-tab="matrix" class="gui-tab-btn px-2 py-1 bg-white/10 hover:bg-white/20 text-inverse-on-surface font-bold uppercase transition-colors cursor-pointer">10 MATRIX</button>
+              <button type="button" data-tab="formula" class="gui-tab-btn px-2 py-1 bg-white/10 hover:bg-white/20 text-inverse-on-surface font-bold uppercase transition-colors cursor-pointer">11 FORMULA</button>
+              <button type="button" data-tab="config" class="gui-tab-btn px-2 py-1 bg-white/10 hover:bg-white/20 text-inverse-on-surface font-bold uppercase transition-colors cursor-pointer">12 CONFIG</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-sm items-stretch">
+            <!-- Left 7 Cols: Actual High-Res Plugin Screenshot + Bottom Tab Overview Banner -->
+            <div class="lg:col-span-7 bg-[#0d0d12] p-space-xs sm:p-space-sm border border-white/10 flex flex-col justify-between gap-space-xs">
+              <div class="relative w-full overflow-hidden flex items-center justify-center bg-black border border-white/5">
+                <img id="gui-preview-img" src="screenshots/wavetable-main.jpg" alt="WAVETABLE Interface Preview" class="w-full max-h-[385px] xl:max-h-[415px] object-contain transition-opacity duration-200" />
+              </div>
+
+              <!-- Bottom Tab Title & Description Banner -->
+              <div class="bg-[#151722] px-space-md py-space-sm border-l-4 border-primary flex flex-col gap-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="font-headline-sm text-base sm:text-lg text-inverse-on-surface font-extrabold uppercase tracking-tight" id="panel-title">
+                    MAIN タブ：3段Morph・FM・12ボイスUnison
+                  </h3>
+                  <span class="font-label-sm text-[9px] text-primary uppercase font-bold tracking-widest bg-primary/15 px-1.5 py-0.5" id="gui-caption-right">
+                    20 EMBEDDED TABLES + 14 MATH TABLES + D&amp;D WAV
+                  </span>
+                </div>
+                <p class="font-body-md text-xs sm:text-sm text-inverse-on-surface/90 leading-snug" id="panel-desc">
+                  1基のウェーブテーブルOSCに独立3段×19モードのMorphスロットを搭載。位相ロックFM、ハイブリッドゲイン補正付き12ボイスUnison、独立バス対応Sub OSC、Distortion/Shaperを1画面で操作します。
+                </p>
+              </div>
+            </div>
+
+            <!-- Right 5 Cols: 4 Parameter Cards + Header Tools -->
+            <div class="lg:col-span-5 bg-surface-container-lowest/5 p-space-sm flex flex-col justify-between gap-space-xs border border-white/10">
+              <div class="flex items-center justify-between pb-1 font-label-sm text-label-sm uppercase text-tertiary-fixed border-b border-white/10">
+                <span class="font-bold text-inverse-on-surface text-[11px]" id="panel-badge">MODULE // 01 MAIN</span>
+                <span class="bg-primary text-on-primary px-space-xs py-0.5 font-bold" id="panel-tag">CORE OSC</span>
+              </div>
+
+              <!-- Dynamic Key Points List -->
+              <div class="flex-1 flex flex-col justify-between gap-1.5 py-0.5" id="panel-bullets">
+                <!-- Populated by JS -->
+              </div>
+
+              <!-- Quick Header Button Guide -->
+              <div class="pt-1.5 border-t border-white/10 flex flex-col gap-1 font-label-sm text-label-sm uppercase">
+                <div class="flex items-center justify-between text-tertiary-fixed">
+                  <span>HEADER QUICK TOOLS:</span>
+                  <span class="text-primary font-bold">INSTANT WORKFLOW</span>
+                </div>
+                <div class="grid grid-cols-2 gap-1 text-[10px]">
+                  <div class="bg-black/45 px-2 py-1.5 text-inverse-on-surface border border-white/5"
+                       data-i18n-html-ja="<strong class=&quot;text-primary&quot;>GENERATE:</strong> 左で自動生成・右でカテゴリ選択"
+                       data-i18n-html-en="<strong class=&quot;text-primary&quot;>GENERATE:</strong> L-Click Spawn / R-Click Targets"><strong class="text-primary">GENERATE:</strong> 左で自動生成・右でカテゴリ選択</div>
+                  <div class="bg-black/45 px-2 py-1.5 text-inverse-on-surface border border-white/5"
+                       data-i18n-html-ja="<strong class=&quot;text-primary&quot;>WT BROWSE:</strong> 20内蔵波形＋Formula数式生成"
+                       data-i18n-html-en="<strong class=&quot;text-primary&quot;>WT BROWSE:</strong> 20 Embedded Tables + Formula"><strong class="text-primary">WT BROWSE:</strong> 20内蔵波形＋Formula数式生成</div>
+                  <div class="bg-black/45 px-2 py-1.5 text-inverse-on-surface border border-white/5"
+                       data-i18n-html-ja="<strong class=&quot;text-primary&quot;>28 PRESETS:</strong> 100%波形埋め込み・外部依存ゼロ"
+                       data-i18n-html-en="<strong class=&quot;text-primary&quot;>28 PRESETS:</strong> 100% Embedded Wavetables"><strong class="text-primary">28 PRESETS:</strong> 100%波形埋め込み・外部依存ゼロ</div>
+                  <div class="bg-black/45 px-2 py-1.5 text-inverse-on-surface border border-white/5"
+                       data-i18n-html-ja="<strong class=&quot;text-primary&quot;>GUIDE:</strong> ヘッダーロゴから機能ガイド即起動"
+                       data-i18n-html-en="<strong class=&quot;text-primary&quot;>GUIDE:</strong> Click Logo to Launch HTML Guide"><strong class="text-primary">GUIDE:</strong> ヘッダーロゴから機能ガイド即起動</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. FEATURE HIGHLIGHTS (8 ESSENTIALS) -->
+      <section class="w-full bg-surface px-gutter lg:px-margin-lg py-space-xl scroll-mt-28" id="feature-highlights">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-lg">
+          <div>
+            <div class="flex items-center gap-space-xs font-label-sm text-label-sm uppercase text-primary font-bold">
+              <span>// MONSTER CAPABILITIES AT A GLANCE</span>
+            </div>
+            <h2 class="font-headline-lg text-2xl sm:text-headline-lg uppercase tracking-tight text-on-surface mt-1 font-bold"
+                data-i18n-ja="8 FEATURE HIGHLIGHTS // 機能ハイライト"
+                data-i18n-en="8 FEATURE HIGHLIGHTS // KEY CAPABILITIES">
+              8 FEATURE HIGHLIGHTS // 機能ハイライト
+            </h2>
+          </div>
+          <p class="font-body-md text-body-md text-tertiary max-w-md"
+             data-i18n-ja="BassSynth直系の重厚な低音エンジンと、11機能タブに凝縮されたモンスター級の音作り機能。"
+             data-i18n-en="Carrying BassSynth's legendary low-end weight inside a modulation-first 11-tab monster synthesizer.">
+            BassSynth直系の重厚な低音エンジンと、11機能タブに凝縮されたモンスター級の音作り機能。
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
+          <!-- Highlight 01 -->
+          <div class="bg-surface-container-low p-space-md flex flex-col justify-between hover:bg-surface-container transition-colors border border-surface-container-high group">
+            <div>
+              <div class="flex items-center justify-between pb-space-sm font-label-sm text-label-sm uppercase">
+                <span class="text-primary font-bold">HIGHLIGHT 01 // MORPH</span>
+                <span class="bg-surface-container px-space-xs py-0.5 text-on-surface font-bold">3 × 19 MODES</span>
+              </div>
+              <h3 class="font-headline-sm text-headline-sm uppercase text-on-surface font-bold mt-space-xs"
+                  data-i18n-ja="3段独立Morph × 19種スペクトル変形"
+                  data-i18n-en="3-Stage Morph × 19 Spectral Modes">
+                3段独立Morph × 19種スペクトル変形
+              </h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs leading-relaxed"
+                 data-i18n-html-ja="Bend / PWM / Sync / Foldといった時間領域から、<strong>Spec Gate / Spec Mirror / Harm Shift / Vocode</strong>のFFTスペクトル変形まで19種を3段直列で自在に掛け合わせ。"
+                 data-i18n-html-en="Chain up to 3 independent Morph slots across <strong>19 modes</strong> — from Bend, PWM, and Fold to FFT spectral processors like Spec Gate, Spec Mirror, Harm Shift, and Vocode.">
+                Bend / PWM / Sync / Foldといった時間領域から、<strong>Spec Gate / Spec Mirror / Harm Shift / Vocode</strong>のFFTスペクトル変形まで19種を3段直列で自在に掛け合わせ。
+              </p>
+            </div>
+            <div class="mt-space-md pt-space-xs border-t border-surface-container-high flex items-center justify-between font-label-sm text-label-sm uppercase">
+              <span class="text-tertiary">FFT SPECTRAL DSP</span>
+              <span class="text-primary font-bold">AMOUNT + SHIFT</span>
+            </div>
+          </div>
+
+          <!-- Highlight 02 -->
+          <div class="bg-surface-container-low p-space-md flex flex-col justify-between hover:bg-surface-container transition-colors border border-surface-container-high group">
+            <div>
+              <div class="flex items-center justify-between pb-space-sm font-label-sm text-label-sm uppercase">
+                <span class="text-primary font-bold">HIGHLIGHT 02 // FORMULA</span>
+                <span class="bg-surface-container px-space-xs py-0.5 text-on-surface font-bold">MATH SYNTH</span>
+              </div>
+              <h3 class="font-headline-sm text-headline-sm uppercase text-on-surface font-bold mt-space-xs"
+                  data-i18n-ja="リアルタイム数式波形生成器"
+                  data-i18n-en="Real-Time Formula Wavetable Synth">
+                リアルタイム数式波形生成器
+              </h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs leading-relaxed"
+                 data-i18n-html-ja="三項演算子（<code>? :</code>）・比較・論理演算子に対応した数式パーサーを内蔵。4状態の<strong>3 MODスロット（x/X/y/Y）</strong>で動的フレーム変調波形をリアルタイム生成＆WAV書き出し。"
+                 data-i18n-html-en="Build custom wavetables from math expressions supporting ternary (<code>? :</code>), comparison, and logic operators with <strong>3 MOD slots (x/X/y/Y)</strong>, live scope, and 1-click WAV export.">
+                三項演算子（<code>? :</code>）・比較・論理演算子に対応した数式パーサーを内蔵。4状態の<strong>3 MODスロット（x/X/y/Y）</strong>で動的フレーム変調波形をリアルタイム生成＆WAV書き出し。
+              </p>
+            </div>
+            <div class="mt-space-md pt-space-xs border-t border-surface-container-high flex items-center justify-between font-label-sm text-label-sm uppercase">
+              <span class="text-tertiary">TERNARY &amp; LOGIC</span>
+              <span class="text-primary font-bold">WAV EXPORT</span>
+            </div>
+          </div>
+
+          <!-- Highlight 03 -->
+          <div class="bg-surface-container-low p-space-md flex flex-col justify-between hover:bg-surface-container transition-colors border border-surface-container-high group">
+            <div>
+              <div class="flex items-center justify-between pb-space-sm font-label-sm text-label-sm uppercase">
+                <span class="text-primary font-bold">HIGHLIGHT 03 // FILTER</span>
+                <span class="bg-surface-container px-space-xs py-0.5 text-on-surface font-bold">12 LOG TYPES</span>
+              </div>
+              <h3 class="font-headline-sm text-headline-sm uppercase text-on-surface font-bold mt-space-xs"
+                  data-i18n-ja="v1.1.3 対数刷新 12種デュアルフィルター"
+                  data-i18n-en="v1.1.3 True-Log 12-Type Dual Filter">
+                v1.1.3 対数刷新 12種デュアルフィルター
+              </h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs leading-relaxed"
+                 data-i18n-html-ja="Ladder、Vowel、Comb+、Phaser、Diode Acid、Drive SVFなど<strong>12タイプ×2基（直列/並列）</strong>。v1.1.3で20Hz–20kHz真の対数スケーリングと未使用ノブ自動グレーアウトを実装。"
+                 data-i18n-html-en="<strong>Dual 12-type filters</strong> (Ladder, Vowel, Comb+, Phaser, Diode Acid, Drive SVF) upgraded in v1.1.3 with true 20 Hz–20 kHz logarithmic cutoff scaling and context-aware controls.">
+                Ladder、Vowel、Comb+、Phaser、Diode Acid、Drive SVFなど<strong>12タイプ×2基（直列/並列）</strong>。v1.1.3で20Hz–20kHz真の対数スケーリングと未使用ノブ自動グレーアウトを実装。
+              </p>
+            </div>
+            <div class="mt-space-md pt-space-xs border-t border-surface-container-high flex items-center justify-between font-label-sm text-label-sm uppercase">
+              <span class="text-tertiary">SERIAL / PARALLEL</span>
+              <span class="text-primary font-bold">1:1 CURVE SYNC</span>
+            </div>
+          </div>
+
+          <!-- Highlight 04 -->
+          <div class="bg-surface-container-low p-space-md flex flex-col justify-between hover:bg-surface-container transition-colors border border-surface-container-high group">
+            <div>
+              <div class="flex items-center justify-between pb-space-sm font-label-sm text-label-sm uppercase">
+                <span class="text-primary font-bold">HIGHLIGHT 04 // ARP &amp; SEQ</span>
+                <span class="bg-surface-container px-space-xs py-0.5 text-on-surface font-bold">32 EUCLID</span>
+              </div>
+              <h3 class="font-headline-sm text-headline-sm uppercase text-on-surface font-bold mt-space-xs"
+                  data-i18n-ja="25種ARP × ユークリッド × 5段シーケンサー"
+                  data-i18n-en="25-Pattern Arp + Euclid + 16-Step Seq">
+                25種ARP × ユークリッド × 5段シーケンサー
+              </h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs leading-relaxed"
+                 data-i18n-html-ja="25パターンARP、<strong>32ステップ幾何学ユークリッド</strong>、自由ループ長対応の<strong>5段16ステップシーケンサー（Tie/Oct/Vel）</strong>を独立or同時稼働。82スケール量子化＆SyncRNDで無限のグルーヴを生成。"
+                 data-i18n-html-en="Combines 25 arp patterns, a <strong>32-step Euclidean generator</strong>, and a <strong>5-tier 16-step sequencer</strong> (custom loop, Tie, Octave, Velocity) with 82-scale quantize and SyncRND.">
+                25パターンARP、<strong>32ステップ幾何学ユークリッド</strong>、自由ループ長対応の<strong>5段16ステップシーケンサー（Tie/Oct/Vel）</strong>を独立or同時稼働。82スケール量子化＆SyncRNDで無限のグルーヴを生成。
+              </p>
+            </div>
+            <div class="mt-space-md pt-space-xs border-t border-surface-container-high flex items-center justify-between font-label-sm text-label-sm uppercase">
+              <span class="text-tertiary">82 SCALES + SYNC RND</span>
+              <span class="text-primary font-bold">POLYMETRIC</span>
+            </div>
+          </div>
+
+          <!-- Highlight 05 -->
+          <div class="bg-surface-container-low p-space-md flex flex-col justify-between hover:bg-surface-container transition-colors border border-surface-container-high group">
+            <div>
+              <div class="flex items-center justify-between pb-space-sm font-label-sm text-label-sm uppercase">
+                <span class="text-primary font-bold">HIGHLIGHT 05 // COLOR IR</span>
+                <span class="bg-surface-container px-space-xs py-0.5 text-on-surface font-bold">CHORD LEARN</span>
+              </div>
+              <h3 class="font-headline-sm text-headline-sm uppercase text-on-surface font-bold mt-space-xs"
+                  data-i18n-ja="和音学習IR「Color」＆Sparkle Arp"
+                  data-i18n-en="Color IR Engine &amp; Chord LEARN">
+                和音学習IR「Color」＆Sparkle Arp
+              </h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs leading-relaxed"
+                 data-i18n-html-ja="Crystal SawやGlass Shimmerなど8種のIR音色生成器を搭載。和音を押さえて<strong>LEARN</strong>を押せば、そのコードに調律されたIRを即生成。煌めくSparkle Arpも併用できます。"
+                 data-i18n-html-en="8 IR-based color tone generators (Crystal Saw, Glass Shimmer, Metallic Bar). Hold any chord and hit <strong>LEARN</strong> to tune the impulse response to your harmony, layered with Sparkle Arp.">
+                Crystal SawやGlass Shimmerなど8種のIR音色生成器を搭載。和音を押さえて<strong>LEARN</strong>を押せば、そのコードに調律されたIRを即生成。煌めくSparkle Arpも併用できます。
+              </p>
+            </div>
+            <div class="mt-space-md pt-space-xs border-t border-surface-container-high flex items-center justify-between font-label-sm text-label-sm uppercase">
+              <span class="text-tertiary">8 IR TYPES + TILT</span>
+              <span class="text-primary font-bold">SPARKLE ARP</span>
+            </div>
+          </div>
+
+          <!-- Highlight 06 -->
+          <div class="bg-surface-container-low p-space-md flex flex-col justify-between hover:bg-surface-container transition-colors border border-surface-container-high group">
+            <div>
+              <div class="flex items-center justify-between pb-space-sm font-label-sm text-label-sm uppercase">
+                <span class="text-primary font-bold">HIGHLIGHT 06 // DYNAMICS</span>
+                <span class="bg-surface-container px-space-xs py-0.5 text-on-surface font-bold">OTT + SOOTHE</span>
+              </div>
+              <h3 class="font-headline-sm text-headline-sm uppercase text-on-surface font-bold mt-space-xs"
+                  data-i18n-ja="3バンドOTT ＋ 12バンドSoothe内蔵"
+                  data-i18n-en="Built-In 3-Band OTT &amp; 12-Band Soothe">
+                3バンドOTT ＋ 12バンドSoothe内蔵
+              </h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs leading-relaxed"
+                 data-i18n-html-ja="現代EDMに不可欠な<strong>3バンドOTT</strong>と、耳障りな共振ピークを自動で抑え込む<strong>12バンドSootheレゾナンスサプレッサー</strong>をシンセ内部に標準搭載。外部エフェクト不要の完成音圧。"
+                 data-i18n-html-en="Built-in <strong>3-band OTT</strong> multiband upward/downward compressor paired with a <strong>12-band Soothe</strong> dynamic resonance suppressor — polished, mix-ready density right inside the synth.">
+                現代EDMに不可欠な<strong>3バンドOTT</strong>と、耳障りな共振ピークを自動で抑え込む<strong>12バンドSootheレゾナンスサプレッサー</strong>をシンセ内部に標準搭載。外部エフェクト不要の完成音圧。
+              </p>
+            </div>
+            <div class="mt-space-md pt-space-xs border-t border-surface-container-high flex items-center justify-between font-label-sm text-label-sm uppercase">
+              <span class="text-tertiary">LIVE BAND METERS</span>
+              <span class="text-primary font-bold">OSC / SUB SPLIT</span>
+            </div>
+          </div>
+
+          <!-- Highlight 07 -->
+          <div class="bg-surface-container-low p-space-md flex flex-col justify-between hover:bg-surface-container transition-colors border border-surface-container-high group">
+            <div>
+              <div class="flex items-center justify-between pb-space-sm font-label-sm text-label-sm uppercase">
+                <span class="text-primary font-bold">HIGHLIGHT 07 // MODULATION</span>
+                <span class="bg-surface-container px-space-xs py-0.5 text-on-surface font-bold">18 SLOTS</span>
+              </div>
+              <h3 class="font-headline-sm text-headline-sm uppercase text-on-surface font-bold mt-space-xs"
+                  data-i18n-ja="LFO×3・32ノードMSEG×2・ENV×3"
+                  data-i18n-en="3 LFOs, 32-Node MSEGs &amp; 18-Slot Matrix">
+                LFO×3・32ノードMSEG×2・ENV×3
+              </h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs leading-relaxed"
+                 data-i18n-html-ja="SMOOTH/DELAY付きLFO×3、最大32ノード曲線のMSEG×2、SPEED倍率付きENV×3など<strong>12ソース→30宛先</strong>を18スロットで極性独立（UNI/BI）ルーティング。ノブ上にライブ変調アークを表示。"
+                 data-i18n-html-en="Route <strong>12 sources to 30 destinations</strong> across 18 UNI/BI slots — including 3 LFOs (Smooth/Delay), 2 32-node MSEGs, and 3 Speed-scaled Mod Envs with live white modulation arcs.">
+                SMOOTH/DELAY付きLFO×3、最大32ノード曲線のMSEG×2、SPEED倍率付きENV×3など<strong>12ソース→30宛先</strong>を18スロットで極性独立（UNI/BI）ルーティング。ノブ上にライブ変調アークを表示。
+              </p>
+            </div>
+            <div class="mt-space-md pt-space-xs border-t border-surface-container-high flex items-center justify-between font-label-sm text-label-sm uppercase">
+              <span class="text-tertiary">12 SRC → 30 DEST</span>
+              <span class="text-primary font-bold">LIVE ARC DIALS</span>
+            </div>
+          </div>
+
+          <!-- Highlight 08 -->
+          <div class="bg-surface-container-low p-space-md flex flex-col justify-between hover:bg-surface-container transition-colors border border-surface-container-high group">
+            <div>
+              <div class="flex items-center justify-between pb-space-sm font-label-sm text-label-sm uppercase">
+                <span class="text-primary font-bold">HIGHLIGHT 08 // GENERATE</span>
+                <span class="bg-surface-container px-space-xs py-0.5 text-on-surface font-bold">7 CATEGORIES</span>
+              </div>
+              <h3 class="font-headline-sm text-headline-sm uppercase text-on-surface font-bold mt-space-xs"
+                  data-i18n-ja="インテリジェントGENERATE＆28プリセット"
+                  data-i18n-en="Intelligent GENERATE &amp; 28 Presets">
+                インテリジェントGENERATE＆28プリセット
+              </h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs leading-relaxed"
+                 data-i18n-html-ja="左クリックでBass/Brass/Leads/Pads等7カテゴリから音楽的なパッチを自動生成。右クリックで<strong>対象カテゴリ専用ウィンドウ</strong>を開けます。100%波形埋め込みの28ファクトリープリセットも同梱。"
+                 data-i18n-html-en="Left-click <strong>GENERATE</strong> to synthesize acoustic-guided patches across 7 categories (right-click to toggle target filters), alongside 28 factory presets with 100% embedded wavetables.">
+                左クリックでBass/Brass/Leads/Pads等7カテゴリから音楽的なパッチを自動生成。右クリックで<strong>対象カテゴリ専用ウィンドウ</strong>を開けます。100%波形埋め込みの28ファクトリープリセットも同梱。
+              </p>
+            </div>
+            <div class="mt-space-md pt-space-xs border-t border-surface-container-high flex items-center justify-between font-label-sm text-label-sm uppercase">
+              <span class="text-tertiary">20 EMBEDDED WTS</span>
+              <span class="text-primary font-bold">1-CLICK PATCH</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. DEEP-DIVE DSP ARCHITECTURE BREAKDOWN -->
+      <section class="w-full bg-surface-container-low px-gutter lg:px-margin-lg py-space-xl border-t border-surface-container-high scroll-mt-28" id="dsp-architecture">
+        <div class="flex flex-col gap-space-xs mb-space-lg">
+          <div class="flex items-center gap-space-xs font-label-sm text-label-sm uppercase text-primary font-bold">
+            <span>DSP ARCHITECTURE // SIGNAL TOPOLOGY</span>
+          </div>
+          <h2 class="font-headline-lg text-2xl sm:text-headline-lg uppercase tracking-tight text-on-surface font-bold"
+              data-i18n-ja="BASSSYNTH DSP × DUAL-BUS ROUTING // 内部DSPアーキテクチャ"
+              data-i18n-en="BASSSYNTH DSP × DUAL-BUS ROUTING // INTERNAL DSP ARCHITECTURE">
+            BASSSYNTH DSP × DUAL-BUS ROUTING // 内部DSPアーキテクチャ
+          </h2>
+          <p class="font-body-md text-body-md text-tertiary max-w-3xl"
+             data-i18n-ja="フィルター以降の各ステージに独立した OSC / SUB ルーティングスイッチを装備。超低域のサブベースをリバーブやColor IRで濁らせず、マスター直前までクリーンに分離処理できます。"
+             data-i18n-en="Every stage from Filter onward features independent OSC / SUB routing switches, letting sub-bass bypass reverb, delay, or Color IR cleanly until merging right before master gain.">
+            フィルター以降の各ステージに独立した OSC / SUB ルーティングスイッチを装備。超低域のサブベースをリバーブやColor IRで濁らせず、マスター直前までクリーンに分離処理できます。
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-margin">
+          <!-- Kernel 01 -->
+          <div class="bg-surface-container-lowest p-space-lg shadow-sm border border-surface-container-high flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-label-sm text-label-sm uppercase text-tertiary mb-space-sm">
+                <span>KERNEL 01 // UNISON &amp; DE-CLICK</span>
+                <span class="text-primary font-bold">12-VOICE HYBRID</span>
+              </div>
+              <h3 class="font-headline-sm text-headline-sm uppercase text-on-surface font-bold"
+                  data-i18n-ja="12ボイスUnison＆ゼロレイテンシ消音保護"
+                  data-i18n-en="12-Voice Unison &amp; Micro-Crossfade">
+                12ボイスUnison＆ゼロレイテンシ消音保護
+              </h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-space-sm leading-relaxed"
+                 data-i18n-html-ja="5種のデチューン分布（Classic/Linear/Exp/Drift/Chorus）×最大12ボイスに<strong>ハイブリッドゲイン補正（+3.5dB）</strong>と位相打消し防止を実装。さらにノート開始・ARPステップ境界のマイクロクロスフェードでクリックを根絶します。"
+                 data-i18n-html-en="5 detune distributions up to 12 voices with <strong>Hybrid Gain Compensation (+3.5 dB)</strong> and phase-cancellation guard, paired with zero-latency micro-crossfades on note onsets and arp steps.">
+                5種のデチューン分布（Classic/Linear/Exp/Drift/Chorus）×最大12ボイスに<strong>ハイブリッドゲイン補正（+3.5dB）</strong>と位相打消し防止を実装。さらにノート開始・ARPステップ境界のマイクロクロスフェードでクリックを根絶します。
+              </p>
+            </div>
+            <div class="mt-space-md pt-space-sm bg-surface-container p-space-sm font-label-sm text-label-sm uppercase text-on-surface">
+              <div class="flex justify-between">
+                <span class="text-tertiary">UNISON MODES:</span>
+                <span class="font-bold text-primary">5 CURVES / UP TO 12V</span>
+              </div>
+              <div class="flex justify-between mt-1">
+                <span class="text-tertiary">TRANSIENT SAFETY:</span>
+                <span class="font-bold">MICRO-CROSSFADE DE-CLICK</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kernel 02 -->
+          <div class="bg-surface-container-lowest p-space-lg shadow-sm border border-surface-container-high flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-label-sm text-label-sm uppercase text-tertiary mb-space-sm">
+                <span>KERNEL 02 // DUAL-BUS ISOLATION</span>
+                <span class="text-primary font-bold">OSC / SUB SPLIT</span>
+              </div>
+              <h3 class="font-headline-sm text-headline-sm uppercase text-on-surface font-bold"
+                  data-i18n-ja="独立サブバス分離＆再構成FXラック"
+                  data-i18n-en="Independent Sub Bus &amp; Reorderable FX">
+                独立サブバス分離＆再構成FXラック
+              </h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-space-sm leading-relaxed"
+                 data-i18n-html-ja="Filter・DYN（OTT/Soothe）・4スロットFXラック（Chorus/Delay/Reverb/Amp）の各モジュールに<strong>OSC / SUB 個別ルーティング</strong>を配置。メイン音色だけを過激に汚しつつ、サブベースはタイトな芯を保ちます。"
+                 data-i18n-html-en="Independent <strong>OSC / SUB switches</strong> across Filters, DYN (OTT/Soothe), and the drag-reorderable 4-slot FX Rack let you drench the main voice in FX while keeping sub bass rock solid.">
+                Filter・DYN（OTT/Soothe）・4スロットFXラック（Chorus/Delay/Reverb/Amp）の各モジュールに<strong>OSC / SUB 個別ルーティング</strong>を配置。メイン音色だけを過激に汚しつつ、サブベースはタイトな芯を保ちます。
+              </p>
+            </div>
+            <div class="mt-space-md pt-space-sm bg-surface-container p-space-sm font-label-sm text-label-sm uppercase text-on-surface">
+              <div class="flex justify-between">
+                <span class="text-tertiary">SUB ROUTING:</span>
+                <span class="font-bold text-primary">PER-STAGE BYPASSABLE</span>
+              </div>
+              <div class="flex justify-between mt-1">
+                <span class="text-tertiary">FX CHAIN:</span>
+                <span class="font-bold">DRAG-REORDERABLE 4 SLOTS</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kernel 03 -->
+          <div class="bg-surface-container-lowest p-space-lg shadow-sm border border-surface-container-high flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-label-sm text-label-sm uppercase text-tertiary mb-space-sm">
+                <span>KERNEL 03 // V1.1.3 FILTER OVERHAUL</span>
+                <span class="text-primary font-bold">TRUE LOGARITHMIC</span>
+              </div>
+              <h3 class="font-headline-sm text-headline-sm uppercase text-on-surface font-bold"
+                  data-i18n-ja="1:1対数カーブ＆クリックレス補間"
+                  data-i18n-en="1:1 Log Filter Curve &amp; Smooth Sweep">
+                1:1対数カーブ＆クリックレス補間
+              </h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-space-sm leading-relaxed"
+                 data-i18n-html-ja="20Hz〜20kHzを真の対数スケールへ刷新し、最も美味しい200Hz〜4kHz帯域を精密に操作可能。全12フィルタータイプで高速変調時もジッパーノイズを出さない平滑補間を実装しています。"
+                 data-i18n-html-en="True logarithmic 20 Hz–20 kHz cutoff scaling centers precision right over the 200 Hz–4 kHz sweet spot, synced 1:1 with the real-time curve display and smoothed across all 12 filter models.">
+                20Hz〜20kHzを真の対数スケールへ刷新し、最も美味しい200Hz〜4kHz帯域を精密に操作可能。全12フィルタータイプで高速変調時もジッパーノイズを出さない平滑補間を実装しています。
+              </p>
+            </div>
+            <div class="mt-space-md pt-space-sm bg-surface-container p-space-sm font-label-sm text-label-sm uppercase text-on-surface">
+              <div class="flex justify-between">
+                <span class="text-tertiary">CUTOFF SCALE:</span>
+                <span class="font-bold text-primary">TRUE LOG (200HZ–4KHZ)</span>
+              </div>
+              <div class="flex justify-between mt-1">
+                <span class="text-tertiary">SMART UI:</span>
+                <span class="font-bold">AUTO-DISABLE UNUSED KNOBS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Signal Flow Diagram Box -->
+        <div class="mt-space-lg bg-inverse-surface text-inverse-on-surface p-space-lg border border-on-surface">
+          <div class="flex items-center justify-between pb-space-sm mb-space-sm border-b border-white/10 font-label-sm text-label-sm uppercase">
+            <span class="text-primary font-bold">// COMPLETE INTERNAL SIGNAL FLOW (v1.1.3)</span>
+            <span class="text-tertiary-fixed">INDEPENDENT OSC / SUB ROUTING ON EVERY STAGE</span>
+          </div>
+          <pre class="font-body-sm text-xs sm:text-body-sm text-inverse-on-surface overflow-x-auto leading-relaxed">MIDI In ──► [Arpeggiator / Step Sequencer] (25 Patterns · 32-Step Euclid · 5-Tier 16-Step Seq · 82 Scales)
+                                                  │
+                                                  ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────────────┐
+│  Voice (Up to 24 Polyphonic Voices · 12-Voice Hybrid Unison · Micro-Crossfade De-Click)         │
+│    WT OSC (20 Tables / Formula) ──► MORPH A / B / C (19 Modes) ──► DIST / SHAPER ──► FILTER A/B │
+│    SUB OSC (4 Waves) ──────────────────────────────────────────────────────────────^ (Split Bus) │
+└─────────────────────────────────────────────────────────────────────────────────────────────────┘
+                                                  │
+                                                  ▼
+         [COLOR IR (8 Types + Chord LEARN + Sparkle Arp)]  (Wavetable Bus Only)
+                                                  │
+                                                  ▼
+         [DYN: 3-Band OTT ──► 12-Band Soothe Resonance Suppressor]  (OSC / SUB Selectable)
+                                                  │
+                                                  ▼
+         [4-Slot Reorderable FX Rack: Chorus / Delay / Reverb / Amp]  (Per-FX OSC / SUB Routing)
+                                                  │
+                                                  ▼
+         [Master Gain] ──► [Ceiling Limiter (-24 to 0 dB)] ──► Output (Stereo)</pre>
+        </div>
+      </section>
+
+      <!-- 06. YOUTUBE VIDEO SHOWCASE -->
+      <section class="w-full bg-surface px-gutter lg:px-margin-lg py-space-xl border-t border-surface-container-high scroll-mt-28" id="video-showcase">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-md">
+          <div>
+            <div class="flex items-center gap-space-xs font-label-sm text-label-sm uppercase text-primary font-bold">
+              <span>// VISUAL &amp; SOUND WALKTHROUGH</span>
+            </div>
+            <h2 class="font-headline-lg text-2xl sm:text-headline-lg uppercase tracking-tight text-on-surface mt-1 font-bold"
+                data-i18n-ja="YOUTUBE SHOWCASE // 映像デモンストレーション"
+                data-i18n-en="YOUTUBE SHOWCASE // OFFICIAL VIDEO DEMO">
+              YOUTUBE SHOWCASE // 映像デモンストレーション
+            </h2>
+          </div>
+          <span class="font-label-sm text-label-sm uppercase bg-surface-container px-space-sm py-1 text-primary font-bold">
+            OFFICIAL DEMO (16:9 HD)
+          </span>
+        </div>
+
+        <!-- 16:9 YouTube Embed Frame -->
+        <div class="w-full bg-inverse-surface text-inverse-on-surface p-space-md shadow-md border border-surface-container-highest">
+          <div class="relative w-full aspect-video bg-black border border-white/15 overflow-hidden">
+            <iframe
+              class="w-full h-full"
+              src="https://www.youtube.com/embed/HNKUTONbrgI?rel=0&amp;modestbranding=1"
+              title="WAVETABLE v1.1.3 — Official Demo &amp; Sound Walkthrough"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07. EMBEDDED HTML FUNCTION GUIDE (DIRECTLY EMBEDDED IN SITE) -->
+      <section class="w-full bg-surface-container-low px-gutter lg:px-margin-lg py-space-xl border-t border-surface-container-high scroll-mt-28" id="function-guide">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-md">
+          <div>
+            <div class="flex items-center gap-space-xs font-label-sm text-label-sm uppercase text-primary font-bold">
+              <span>// INTERACTIVE HTML MANUAL</span>
+            </div>
+            <h2 class="font-headline-lg text-2xl sm:text-headline-lg uppercase tracking-tight text-on-surface mt-1 font-bold"
+                data-i18n-ja="WAVETABLE かんたん機能ガイド // 全ノブ・ボタン完全解説"
+                data-i18n-en="WAVETABLE QUICK FUNCTION GUIDE // EMBEDDED INTERACTIVE MANUAL">
+              WAVETABLE かんたん機能ガイド // 全ノブ・ボタン完全解説
+            </h2>
+          </div>
+          <a href="wavetable-guide.html" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-4 py-2 bg-on-surface text-surface hover:bg-primary transition-colors font-label-md text-label-md uppercase font-bold">
+            <span class="material-symbols-outlined text-base">open_in_new</span>
+            <span data-i18n-ja="別タブで全画面表示" data-i18n-en="OPEN IN NEW TAB">別タブで全画面表示</span>
+          </a>
+        </div>
+
+        <div class="w-full bg-[#0c1017] p-space-xs sm:p-space-sm shadow-xl border border-on-surface">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-b border-white/10 font-label-sm text-label-sm uppercase text-tertiary-fixed">
+            <span class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
+              <strong class="text-white">WAVETABLE V1.1.3 // EMBEDDED GUIDE</strong>
+            </span>
+            <span data-i18n-ja="フレーム内をスクロールして全11タブ・数式・プリセット解説を閲覧できます" data-i18n-en="Scroll inside the frame to read complete knob-by-knob documentation">
+              フレーム内をスクロールして全11タブ・数式・プリセット解説を閲覧できます
+            </span>
+          </div>
+          <iframe
+            src="wavetable-guide.html"
+            title="WAVETABLE かんたん機能ガイド"
+            class="w-full h-[680px] sm:h-[760px] bg-[#0c1017] border-0 block"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </section>
+
+      <!-- 08. SYSTEM COMPATIBILITY MATRIX & CLOSING BANNER -->
+      <section class="w-full bg-surface px-gutter lg:px-margin-lg py-space-xl scroll-mt-28" id="specs">
+        <div class="bg-surface-container p-space-lg border border-surface-container-high">
+          <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-lg">
+            <div class="flex flex-col gap-space-xs max-w-xl">
+              <span class="font-label-sm text-label-sm uppercase text-primary font-bold">SYSTEM SPECIFICATIONS &amp; HOST REQUIREMENT</span>
+              <h3 class="font-headline-md text-headline-md uppercase text-on-surface font-bold"
+                  data-i18n-ja="動作環境・システム要件（Windows / Ableton Live 動作確認済み）"
+                  data-i18n-en="System Requirements (Windows &amp; Ableton Live Verified)">
+                動作環境・システム要件（Windows / Ableton Live 動作確認済み）
+              </h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed"
+                 data-i18n-html-ja="本プラグインは <strong>Windows 10 / 11 (64-bit)</strong> および <strong>Ableton Live 11 / 12</strong> にて動作確認済みです。<code>Wavetable1.1.3.vst3</code> を <code>C:\Program Files\Common Files\VST3\</code> へコピーして再スキャンするだけで動作します（旧バージョンやBassSynthと共存可能）。"
+                 data-i18n-html-en="Verified on <strong>Windows 10 / 11 (64-bit)</strong> and <strong>Ableton Live 11 / 12</strong>. Copy <code>Wavetable1.1.3.vst3</code> to <code>C:\Program Files\Common Files\VST3\</code> and rescan (coexists cleanly with BassSynth).">
+                本プラグインは <strong>Windows 10 / 11 (64-bit)</strong> および <strong>Ableton Live 11 / 12</strong> にて動作確認済みです。<code>Wavetable1.1.3.vst3</code> を <code>C:\Program Files\Common Files\VST3\</code> へコピーして再スキャンするだけで動作します（旧バージョンやBassSynthと共存可能）。
+              </p>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm font-label-sm text-label-sm uppercase text-on-surface w-full lg:w-auto">
+              <div class="bg-surface-container-lowest px-space-md py-space-sm border border-surface-container-high">
+                <span class="text-tertiary block">OS (EXCLUSIVE)</span>
+                <span class="font-bold text-on-surface">WINDOWS 10 / 11 (64-BIT)</span>
+              </div>
+              <div class="bg-surface-container-lowest px-space-md py-space-sm border border-surface-container-high">
+                <span class="text-tertiary block">TESTED HOST</span>
+                <span class="font-bold text-primary">ABLETON LIVE 11 / 12</span>
+              </div>
+              <div class="bg-surface-container-lowest px-space-md py-space-sm border border-surface-container-high">
+                <span class="text-tertiary block">PLUGIN FORMAT</span>
+                <span class="font-bold text-on-surface">VST3 / STANDALONE</span>
+              </div>
+              <div class="bg-surface-container-lowest px-space-md py-space-sm border border-surface-container-high">
+                <span class="text-tertiary block">PRICE &amp; LICENSE</span>
+                <span class="font-bold text-primary">FREE (AGPLv3)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colossal Closing Banner -->
+        <div class="mt-space-md bg-on-surface text-on-primary p-space-xl flex flex-col md:flex-row items-center justify-between gap-space-lg">
+          <div class="flex flex-col gap-space-xs text-left w-full md:w-auto">
+            <span class="font-label-sm text-label-sm uppercase text-primary font-bold">FREE MONSTER SYNTH // COMING SOON</span>
+            <h2 class="font-headline-lg text-2xl sm:text-headline-lg uppercase tracking-tighter text-on-primary font-extrabold">
+              UNLEASH INFINITE WAVETABLE EVOLUTION. 100% FREE.
+            </h2>
+            <span class="font-body-sm text-body-sm text-tertiary-fixed"
+                  data-i18n-ja="20内蔵ウェーブテーブル＆28埋め込みプリセット同梱。完全無料で近日公開予定。"
+                  data-i18n-en="Includes 20 embedded wavetables and 28 curated factory presets. Releasing soon completely free.">
+              20内蔵ウェーブテーブル＆28埋め込みプリセット同梱。完全無料で近日公開予定。
+            </span>
+          </div>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-sm w-full md:w-auto shrink-0">
+            <button disabled class="bg-surface-container-highest/25 text-tertiary-fixed px-space-xl py-space-md font-label-lg text-label-lg uppercase font-bold tracking-wider cursor-not-allowed select-none text-center flex items-center justify-center gap-2 border border-white/15">
+              <span class="material-symbols-outlined text-lg">schedule</span>
+              <span>COMING SOON... // FREE</span>
+            </button>
+            <a href="index.html#plugins" class="bg-primary hover:bg-primary-container text-on-primary px-space-lg py-space-md font-label-md text-label-md uppercase font-bold transition-colors cursor-pointer text-center flex items-center justify-center">
+              BACK TO ALL PLUGINS
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="w-full bg-surface-container-lowest border-t border-surface-container-highest mt-margin-lg">
+    <div class="w-full px-gutter lg:px-margin-lg py-margin-lg border-b border-surface-container-highest">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-margin">
+        <div class="flex flex-col gap-space-md">
+          <span class="font-label-lg text-label-lg uppercase tracking-wider text-on-surface font-bold">OTODESK // DSP RESEARCH</span>
+          <p class="font-body-sm text-body-sm text-tertiary max-w-sm leading-relaxed"
+             data-i18n-ja="余計な装飾を削ぎ落とし、独創的な音を生み出すミニマルなツールを届けるWindows / Ableton Live特化型クリエイティブDSPコレクション。"
+             data-i18n-en="Minimalist, high-precision creative DSP tools for Windows and Ableton Live — stripping away excess ornament to spark original sound.">
+            余計な装飾を削ぎ落とし、独創的な音を生み出すミニマルなツールを届けるWindows / Ableton Live特化型クリエイティブDSPコレクション。
+          </p>
+          <div class="flex items-center gap-space-xs font-label-sm text-label-sm text-tertiary uppercase">
+            <span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
+            STATUS: WAVETABLE v1.1.3 COMING SOON
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-space-md">
+          <span class="font-label-lg text-label-lg uppercase tracking-wider text-on-surface font-bold">WAVETABLE SPECS</span>
+          <div class="flex flex-wrap gap-space-xs">
+            <span class="font-label-sm text-label-sm border border-surface-container-highest px-space-xs py-1 text-on-surface-variant">VST3 64-BIT</span>
+            <span class="font-label-sm text-label-sm border border-surface-container-highest px-space-xs py-1 text-on-surface-variant">ABLETON LIVE 11/12</span>
+            <span class="font-label-sm text-label-sm border border-surface-container-highest px-space-xs py-1 text-on-surface-variant">WINDOWS 10/11</span>
+            <span class="font-label-sm text-label-sm border border-surface-container-highest px-space-xs py-1 text-on-surface-variant">JUCE 8.0.x</span>
+            <span class="font-label-sm text-label-sm border border-surface-container-highest px-space-xs py-1 text-on-surface-variant">11 TABS + FORMULA</span>
+            <span class="font-label-sm text-label-sm border border-surface-container-highest px-space-xs py-1 text-primary font-bold">100% FREE (AGPLv3)</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-space-sm">
+          <span class="font-label-lg text-label-lg uppercase tracking-wider text-on-surface font-bold">NAVIGATION</span>
+          <nav class="flex flex-col gap-space-xs">
+            <a class="font-label-md text-label-md uppercase text-tertiary hover:text-on-surface transition-colors" href="index.html">Top // All Plugins</a>
+            <a class="font-label-md text-label-md uppercase text-tertiary hover:text-on-surface transition-colors" href="wavetable-guide.html" target="_blank" rel="noopener noreferrer">Wavetable HTML Guide</a>
+            <a class="font-label-md text-label-md uppercase text-tertiary hover:text-on-surface transition-colors" href="sound.html">Sound // Vinyl Player</a>
+            <a class="font-label-md text-label-md uppercase text-tertiary hover:text-on-surface transition-colors" href="about.html">About Creator</a>
+          </nav>
+        </div>
+
+        <div class="flex flex-col gap-space-sm">
+          <span class="font-label-lg text-label-lg uppercase tracking-wider text-on-surface font-bold">CREDITS &amp; OPEN SOURCE</span>
+          <p class="font-body-sm text-body-sm text-tertiary leading-relaxed">
+            Built with <strong>JUCE 8</strong> (AGPLv3). DSP engine inherited from OTODESK BassSynth.<br />
+            Developer: <a href="https://x.com/kijyoumusic" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline font-bold">@kijyoumusic</a>
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="w-full px-gutter lg:px-margin-lg py-space-md flex flex-col md:flex-row items-center justify-between gap-space-md font-label-sm text-label-sm text-tertiary uppercase">
+      <div>© 2026 OTODESK (@kijyoumusic). ALL RIGHTS RESERVED.</div>
+      <div class="flex items-center gap-space-md">
+        <span class="text-on-surface">DESIGNED FOR ABLETON LIVE</span>
+        <span class="text-tertiary">/</span>
+        <span class="text-primary font-bold">100% FREE &amp; 100% SELF-RESPONSIBILITY</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SITE-WIDE I18N (JP/EN) -->
   <script src="assets/i18n.js"></script>
+
+  <!-- INTERACTIVE 12-VIEW WORKSTATION DECK SCRIPT -->
+  <script>
+    (function () {
+      let currentTabKey = 'main';
+
+      const TAB_DATA = {
+        main: {
+          img: 'screenshots/wavetable-main.jpg',
+          subtitle: 'VIEW 01 // MAIN: OSCILLATOR, 3-STAGE MORPH & 12-VOICE UNISON',
+          captionRight: '20 EMBEDDED TABLES + 14 MATH TABLES + D&D WAV',
+          badge: 'MODULE // 01 MAIN',
+          tag: 'CORE OSC',
+          title: {
+            ja: 'MAIN タブ：3段Morph・FM・12ボイスUnison',
+            en: 'MAIN TAB: 3-Stage Morph, FM & 12-Voice Unison'
+          },
+          desc: {
+            ja: '1基のウェーブテーブルOSCに独立3段×19モードのMorphスロットを搭載。位相ロックFM、ハイブリッドゲイン補正付き12ボイスUnison、独立バス対応Sub OSC、Distortion/Shaperを1画面で操作します。',
+            en: 'A single wavetable oscillator armed with 3 independent 19-mode Morph slots, phase-locked FM, 12-voice hybrid-compensated Unison, an independent-bus Sub OSC, and pre-filter Distortion/Shaper.'
+          },
+          bullets: [
+            {
+              label: '01 // 3-STAGE MORPH (19 MODES)',
+              ja: 'Bend/PWM/Sync/FoldからSpec Gate/Spec Mirror/Harm Shiftまで19種を3段直列（各AMOUNT/SHIFT付）。',
+              en: 'Chain 3 independent slots across 19 time-domain & FFT spectral morph modes with dedicated Amount & Shift.'
+            },
+            {
+              label: '02 // 12-VOICE HYBRID UNISON',
+              ja: 'Classic/Linear/Exp/Drift/Chorusの5モード。最大12ボイスでも音量と位相が崩れない+3.5dB補正付。',
+              en: '5 detune modes up to 12 voices with +3.5 dB hybrid gain compensation and phase-cancellation guard.'
+            },
+            {
+              label: '03 // PHASE-LOCKED FM & PITCH ENV',
+              ja: 'モジュレーター波形選択と連続FM RATIO、さらにアンプとは独立したパーカッシブ用ピッチエンベロープ搭載。',
+              en: 'Selectable modulator waves with continuous FM ratio plus dedicated percussive Pitch Decay/Time envelope.'
+            },
+            {
+              label: '04 // SUB OSC & PRE-FILTER DRIVE',
+              ja: '4波形のSub OSC（独立バスルーティング可能）と、フィルター前段のDrive / Sine Shaper / Bitcrush。',
+              en: '4-wave Sub Oscillator with isolated bus routing, plus Drive, Sine Shaper, and Bitcrush pre-filter.'
+            }
+          ]
+        },
+        filter: {
+          img: 'screenshots/wavetable-filter.jpg',
+          subtitle: 'VIEW 02 // FILTER: DUAL 12-TYPE TRUE-LOGARITHMIC FILTERS',
+          captionRight: '20HZ–20KHZ TRUE LOG + LIVE FILTER CURVE',
+          badge: 'MODULE // 02 FILTER',
+          tag: '12 TYPES ×2',
+          title: {
+            ja: 'FILTER タブ：v1.1.3対数刷新 12種デュアルフィルター',
+            en: 'FILTER TAB: v1.1.3 True-Log 12-Type Dual Filter'
+          },
+          desc: {
+            ja: 'A/Bの2基に各12タイプのフィルターを装備。v1.1.3で20Hz–20kHzの真の対数カットオフ、200Hz–4kHzスイートスポット強調カーブ、未使用ノブ自動無効化、直列/並列シンメトリックルーティングへ進化しました。',
+            en: 'Two independent 12-mode filters upgraded in v1.1.3 with true 20 Hz–20 kHz logarithmic cutoff scaling synced 1:1 to the curve display, auto-disabled unused knobs, and symmetric serial/parallel routing.'
+          },
+          bullets: [
+            {
+              label: '01 // 12 FILTER ALGORITHMS',
+              ja: 'LPF/HPF/BPF/Notch/Comb/Ladder/Vowel/Comb+/Phaser/Diode Acid(303)/S&H/Drive SVF(MS-20)。',
+              en: 'LPF, HPF, BPF, Notch, Comb, Analog Ladder, Vowel, Comb+, Phaser, Diode Acid, Sample & Hold, and Drive SVF.'
+            },
+            {
+              label: '02 // TRUE LOGARITHMIC 20HZ–20KHZ',
+              ja: '音作りの要である200Hz–4kHz帯域をゆったり精密に操れる真の対数スケーリングと1:1リアルタイム曲線。',
+              en: 'True octave-even logarithmic scaling gives fine control across 200 Hz–4 kHz, synced 1:1 with the curve.'
+            },
+            {
+              label: '03 // SMART CONTEXT-AWARE KNOBS',
+              ja: 'Vowel・Comb Mix・24dB/8-STGなど該当アルゴリズムで不要なノブを自動グレーアウトし誤操作を防止。',
+              en: 'Automatically disables unused controls (VOWEL, COMB MIX, 24dB/8-STG, MIX) depending on active filter type.'
+            },
+            {
+              label: '04 // SERIAL / PARALLEL & ADSR',
+              ja: '直列・並列をワンクリック切替（片側ON時はクリーンに100%出力）。専用ADSRフィルターエンベロープ付。',
+              en: 'Symmetric Serial/Parallel routing with live signal diagram and dedicated bipolar Filter ADSR envelope.'
+            }
+          ]
+        },
+        arp: {
+          img: 'screenshots/wavetable-arp.jpg',
+          subtitle: 'VIEW 03 // ARP: 25 PATTERNS, 32-STEP EUCLID & 5-TIER 16-STEP SEQ',
+          captionRight: '82 SCALES + EUCLID / SEQ SYNC RND + TIE',
+          badge: 'MODULE // 03 ARP & SEQ',
+          tag: 'PERFORMANCE',
+          title: {
+            ja: 'ARP タブ：25パターン × 32ユークリッド × 16ステップSeq',
+            en: 'ARP TAB: 25 Patterns, 32-Step Euclid & 16-Step Sequencer'
+          },
+          desc: {
+            ja: 'DAWのPPQに完全同期するパフォーマンス中枢。25パターンのARP、円形レーダー付き32ステップ・ユークリッド、自由ループ長対応の5段16ステップシーケンサーを独立or同時レイヤー駆動できます。',
+            en: 'A PPQ-locked performance hub combining 25 arp patterns, a 32-step Euclidean rhythm radar, and a 5-tier 16-step sequencer — runnable independently or layered for polymetric complexity.'
+          },
+          bullets: [
+            {
+              label: '01 // 25 PATTERNS & LATCH / HUMANIZE',
+              ja: 'Up/Down/Converge/Random Walk/Thumb Bass/Strum等25種。Latch、Swing、Human Vel/Timeを搭載。',
+              en: '25 melodic/generative patterns with Latch, Swing (-50% to +50%), Octaves (1–4), and Velocity/Time humanize.'
+            },
+            {
+              label: '02 // 32-STEP EUCLIDEAN RADAR',
+              ja: 'STEPS/HITS(1–32)＆OFFSETを円形レーダー描画。Euclid SyncRNDで指定小節ごとに幾何学リズムを自動進化。',
+              en: 'Circular radar for Steps/Hits (1–32) and Offset, plus host-synced Euclid SyncRND for evolving grooves.'
+            },
+            {
+              label: '03 // 5-TIER 16-STEP SEQUENCER',
+              ja: 'Loop範囲ドラッグ指定、Velocity棒グラフ、Duration/Tie（レガート）、Octave(±2)、Step Activeの5段構成。',
+              en: 'Custom Loop Start/End markers, Velocity bars, Duration/Tie legato slides, Octave shifts, and Step mute.'
+            },
+            {
+              label: '04 // 82-SCALE BIDIRECTIONAL LOCK',
+              ja: 'CONFIGタブと双方向同期する82スケール量子化と、クリックレスなStep Seq SyncRNDを搭載。',
+              en: '82-scale pitch quantization synced bidirectionally with CONFIG, plus click-free Step Seq SyncRND.'
+            }
+          ]
+        },
+        color: {
+          img: 'screenshots/wavetable-color.jpg',
+          subtitle: 'VIEW 04 // COLOR: 8 IR TONE GENERATORS, CHORD LEARN & SPARKLE ARP',
+          captionRight: 'WAVETABLE BUS ONLY // CLEAN SUB ISOLATION',
+          badge: 'MODULE // 04 COLOR',
+          tag: 'IR ENGINE',
+          title: {
+            ja: 'COLOR タブ：和音学習IR音色エンジン＆Sparkle Arp',
+            en: 'COLOR TAB: IR Tone Generator, Chord LEARN & Sparkle Arp'
+          },
+          desc: {
+            ja: 'Crystal SawやGlass Shimmerなど8種のインパルス応答（IR）で音を色彩豊かに共鳴させる独自エンジン。和音を押さえてLEARNを押すだけでコードに調律されたIRを即座に生成します。',
+            en: 'An 8-type IR tone generator (Crystal Saw, Shimmer PWM, Harmonic Bell, Glass Shimmer). Press LEARN while holding a chord to derive a harmonically tuned impulse response.'
+          },
+          bullets: [
+            {
+              label: '01 // 8 SPECTRAL IR TYPES',
+              ja: 'Crystal Saw, Shimmer PWM, Harmonic Bell, Stacked Shimmer, Crystal Pluck, Metallic Bar, Glass, Ring Sparkle。',
+              en: '8 handcrafted IR models spanning crystalline saws, harmonic bells, metallic bars, and glassy shimmers.'
+            },
+            {
+              label: '02 // CHORD LEARN TUNING',
+              ja: '鍵盤で和音を押さえてLEARNをクリックするだけで、演奏コードに完全チューニングされたIRを生成。',
+              en: 'Hold any chord and click LEARN to tune the impulse response directly to your harmonic progression.'
+            },
+            {
+              label: '03 // TILT, SPREAD & IR SHAPING',
+              ja: 'IR自体の明暗を変えるTILT、ステレオ幅SPREAD、ATTACK/DECAY、PRE/POST HPFで自在に整形。',
+              en: 'Reshape the IR directly with Tilt (dark/bright), stereo Spread, Attack/Decay, and Pre/Post HPF.'
+            },
+            {
+              label: '04 // SPARKLE ARP LAYER',
+              ja: '高域に煌びやかなトップラインを重ねる軽量コンパニオンARP（Wave/Mode/Octave/Speed/Level）。',
+              en: 'Built-in companion Sparkle Arp adds shimmering high-register melodic layers over your core sound.'
+            }
+          ]
+        },
+        dyn: {
+          img: 'screenshots/wavetable-dyn.jpg',
+          subtitle: 'VIEW 05 // DYN: 3-BAND OTT & 12-BAND SOOTHE RESONANCE SUPPRESSOR',
+          captionRight: 'LIVE BAND VISUALIZATION + FACTORY PRESETS',
+          badge: 'MODULE // 05 DYN',
+          tag: 'OTT + SOOTHE',
+          title: {
+            ja: 'DYN タブ：3バンドOTT ＋ 12バンドSootheダイナミクス',
+            en: 'DYN TAB: 3-Band OTT & 12-Band Soothe Dynamics'
+          },
+          desc: {
+            ja: 'EDMサウンドの代名詞である3バンドOTT（アップ＆ダウン）と、耳に刺さる共振ピークだけを自動抑制する12バンドSootheを標準内蔵。各帯域の動きをリアルタイムに視認できます。',
+            en: 'Combines a 3-band upward/downward OTT multiband compressor with a 12-band Soothe dynamic resonance suppressor — complete with real-time band meters and factory presets.'
+          },
+          bullets: [
+            {
+              label: '01 // 3-BAND OTT COMPRESSOR',
+              ja: '可変クロスオーバー、帯域ごとのUp/Down/Gain、Gateフロア、Out Gainをライブメーター付きで制御。',
+              en: 'Adjustable crossovers, per-band Up/Down/Gain, Gate floor, and Out Gain visualized live per band.'
+            },
+            {
+              label: '02 // 12-BAND SOOTHE SUPPRESSOR',
+              ja: 'Depth / Select / Sharp / Focusで局所スペクトル平均から突出した耳障りな共振帯域だけを自動ダッキング。',
+              en: 'Dynamically ducks harsh spectral resonances above the local average via Depth, Select, Sharp, and Focus.'
+            },
+            {
+              label: '03 // INDEPENDENT OSC / SUB ROUTING',
+              ja: 'Colorタブとは独立稼働し、OTT・SootheそれぞれにOSC/SUB個別ルーティングを設定可能。',
+              en: 'Runs independently from Color with dedicated OSC / SUB routing switches to keep low end tight.'
+            },
+            {
+              label: '04 // INSTANT DYNAMICS PRESETS',
+              ja: 'OTT（Gentle Glue〜Bass Focus/Air Lift）、Soothe（Light Polish〜De-Harsh/Surgical）プリセット完備。',
+              en: 'Built-in preset menus for both OTT (Gentle Glue to Aggressive) and Soothe (Light Polish to Surgical).'
+            }
+          ]
+        },
+        fx: {
+          img: 'screenshots/wavetable-fx.jpg',
+          subtitle: 'VIEW 06 // FX RACK: 4 DRAG-TO-REORDER STUDIO EFFECTS',
+          captionRight: 'CHORUS / DELAY / REVERB / AMP // PER-FX OSC/SUB',
+          badge: 'MODULE // 06 FX RACK',
+          tag: 'DRAG REORDER',
+          title: {
+            ja: 'FX タブ：ドラッグ並べ替え4スロットFXラック',
+            en: 'FX TAB: 4-Slot Drag-to-Reorder FX Rack'
+          },
+          desc: {
+            ja: 'Chorus、Delay、Reverb、Amp（キャビネットシム）の4カードをヘッダードラッグで自由に並べ替え可能。エフェクトごとにライブ視覚表示・プリセット・OSC/SUB個別ルーティングを備えます。',
+            en: 'Drag card headers to reorder Chorus, Delay, Reverb, and Amp cabinet simulation on the fly — each with live visuals, preset menus, and independent OSC / SUB routing.'
+          },
+          bullets: [
+            {
+              label: '01 // CHORUS & DUCKING DELAY',
+              ja: '揺らぎを視覚化するChorusと、ダッキング・ピンポン・テンポ同期対応（10ms–2s）のDelay。',
+              en: 'Visual wobble Chorus and tempo-synced Delay (10 ms–2 s) with Damping, Ducking, and Ping-Pong.'
+            },
+            {
+              label: '02 // REVERB & AMP CABINET SIM',
+              ja: 'Tight RoomからInfinite Washまで網羅するReverbと、Stack/Modern/Vintage 3種のアンプキャビネット。',
+              en: 'Lush Reverb (Tight Room to Infinite Wash) plus 3-mode Amp cabinet sim (Stack / Modern / Vintage).'
+            },
+            {
+              label: '03 // DRAG-TO-REORDER SIGNAL CHAIN',
+              ja: '各カードのヘッダーを掴んでドラッグするだけで、信号処理の順番をリアルタイムに入れ替え可能。',
+              en: 'Grab and drag any effect card header to immediately re-patch the serial FX processing order.'
+            },
+            {
+              label: '04 // PER-EFFECT OSC / SUB ISOLATION',
+              ja: '「サブベースだけリバーブとディレイをバイパスする」といったプロのミキシングルーティングがワンクリック。',
+              en: 'Toggle OSC / SUB per effect so sub-bass stays dry and centered while the main voice enters reverb/delay.'
+            }
+          ]
+        },
+        lfo: {
+          img: 'screenshots/wavetable-lfo.jpg',
+          subtitle: 'VIEW 07 // LFO: 3 FLEXIBLE LFOS WITH SMOOTH & DELAY',
+          captionRight: '0.01–50HZ LOG OR 13 TEMPO DIVISIONS',
+          badge: 'MODULE // 07 LFO',
+          tag: '3 LFOS',
+          title: {
+            ja: 'LFO タブ：SMOOTH＆DELAY付き3基のLFO',
+            en: 'LFO TAB: 3 LFOs with One-Pole SMOOTH & Fade-In DELAY'
+          },
+          desc: {
+            ja: '5波形（Sine/Saw/Pulse/Random S&H/Triangle）、0.01–50Hz対数フリーまたは13種テンポ同期。SMOOTHで角を丸め、DELAYで発音後に遅れて揺れ始める表現も自在です。',
+            en: '3 LFOs across 5 waveforms with 0.01–50 Hz log free rate or 13 tempo divisions, one-pole SMOOTH rounding (up to 350 ms), and fade-in DELAY (up to 5 s).'
+          },
+          bullets: [
+            {
+              label: '01 // 5 WAVEFORMS & 13 SYNC DIVS',
+              ja: 'Sine/Saw/Pulse/Random S&H/Triangle。1/32〜16小節のテンポ同期または0.01–50Hzフル対数レート。',
+              en: '5 shapes running free (0.01–50 Hz full-log) or locked to 13 tempo divisions (1/32 to 16 bars).'
+            },
+            {
+              label: '02 // ONE-POLE SMOOTH (UP TO 350MS)',
+              ja: 'Random S&HやPulseの角をガラスのように滑らかな曲線へ丸め、有機的で非ステップな揺れを生成。',
+              en: 'Rounds raw Pulse or Random S&H steps with a one-pole filter (up to 350 ms) for glassy organic movement.'
+            },
+            {
+              label: '03 // NOTE-ON FADE-IN DELAY (UP TO 5S)',
+              ja: '鍵盤を押した直後は安定させ、余韻の中で徐々にビブラートやワブルを立ち上げるクラシック表現が可能。',
+              en: 'Holds modulation at zero on note-on and smoothly fades it in over up to 5 seconds.'
+            },
+            {
+              label: '04 // GLOBAL PHASE & LIVE PLAYHEAD',
+              ja: 'Freeモードはグローバルクロック駆動で全ボイスが位相揃い。ライブ波形とAMOUNTレンジ帯をリアルタイム描画。',
+              en: 'Global-clock Free mode keeps all voices phase-aligned, with live playhead and amount range band.'
+            }
+          ]
+        },
+        mseg: {
+          img: 'screenshots/wavetable-mseg.jpg',
+          subtitle: 'VIEW 08 // MSEG: DUAL 32-NODE CURVE GENERATORS',
+          captionRight: 'DOUBLE-CLICK ADD/REMOVE // ALT+DRAG CURVE BEND',
+          badge: 'MODULE // 08 MSEG',
+          tag: '32 NODES ×2',
+          title: {
+            ja: 'MSEG タブ：最大32ノード自在曲線ジェネレーター×2',
+            en: 'MSEG TAB: Dual 32-Node Multi-Segment Envelope Generators'
+          },
+          desc: {
+            ja: '最大32ノードの自由曲線を2基搭載。ダブルクリックで点追加/削除、Alt+ドラッグで曲線カーブ調整。LOOP切替でLFOとしてもワンショットENVとしても使え、13種のカーブプリセットを内蔵します。',
+            en: 'Two 32-node multi-segment generators: double-click to add/remove nodes, Alt+drag to bend segments, toggle LOOP for LFO vs. one-shot envelope, plus 13 curve presets.'
+          },
+          bullets: [
+            {
+              label: '01 // UP TO 32 NODES & ALT+DRAG BEND',
+              ja: 'ダブルクリックでノード増減、Alt+ドラッグで両側のカーブ曲率を直感的に自在ベンド。',
+              en: 'Double-click to add/delete up to 32 nodes and Alt+drag any segment to sculpt exponential/log curves.'
+            },
+            {
+              label: '02 // LOOP (LFO) OR ONE-SHOT HOLD',
+              ja: 'LOOP ONで連続周期変調、LOOP OFFで1回再生後ホールド。DELAYフェードインも同時対応。',
+              en: 'Switch between continuous LFO cycling (LOOP ON) and single-shot envelope hold (LOOP OFF) with DELAY.'
+            },
+            {
+              label: '03 // 13 INSTANT CURVE PRESETS',
+              ja: 'Ramp/Triangle/StairsからBounce/Zigzag/Double Hump/S-Curveまで13プリセット＋Initを1クリック呼出。',
+              en: '13 built-in shapes from Ramp and Stairs to Bounce, Zigzag, Double Hump, and S-Curve plus Init.'
+            },
+            {
+              label: '04 // DSP-EXACT LIVE PLAYHEAD',
+              ja: 'オーディオDSPと同一数式で計算された正確な出力位置をグラフ上のプレイヘッドでリアルタイム追跡。',
+              en: 'Live playhead tracks exact real-time modulation output computed with identical math to the DSP.'
+            }
+          ]
+        },
+        env: {
+          img: 'screenshots/wavetable-env.jpg',
+          subtitle: 'VIEW 09 // ENV: 3 MODULATION ENVELOPES WITH SPEED SCALER',
+          captionRight: '0.25X–8X SPEED KNOB // 9 ADSR PRESETS',
+          badge: 'MODULE // 09 ENV',
+          tag: '3 MOD ENVS',
+          title: {
+            ja: 'ENV タブ：SPEED倍率付き3基のモジュレーションENV',
+            en: 'ENV TAB: 3 Speed-Scaled Modulation Envelopes'
+          },
+          desc: {
+            ja: '3基の独立ADSRモジュレーションエンベロープを搭載。Sustainを変えずにA/D/Rを一括伸縮するSPEEDノブ（0.25×–8×）と9種プリセットを備え、ノートオフ後もリリースを完全に走り切ります。',
+            en: '3 modulation ADSR envelopes featuring a SPEED macro knob (0.25x–8x A/D/R scaling without touching Sustain), 9 ADSR presets, and full post-release tracking.'
+          },
+          bullets: [
+            {
+              label: '01 // MASTER SPEED MACRO (0.25X–8X)',
+              ja: 'Sustainレベルを維持したままAttack/Decay/Release全体のスピードを1ノブで対数伸縮。',
+              en: 'Scales A/D/R timing together logarithmically from 0.25x to 8x while preserving your Sustain level.'
+            },
+            {
+              label: '02 // 9 CURATED ADSR PRESETS',
+              ja: 'Fast Pluck, Perc Snap, Piano-ish, Pad Swell, Slow Swell, Organ Hold, Bowed, Full Sustain, Init。',
+              en: '9 instant starting shapes: Fast Pluck, Perc Snap, Piano-ish, Pad Swell, Bowed, Organ Hold, and more.'
+            },
+            {
+              label: '03 // FULL RELEASE COMPLETION',
+              ja: 'アンプENVが消音した後も途中で切れずフルリリースを完走するため、エフェクト宛先変調も自然。',
+              en: 'Completes its entire Release stage after note-off even if the amp envelope has already reached silence.'
+            },
+            {
+              label: '04 // LIVE STAGE PLAYHEAD',
+              ja: '現在のA/D/S/Rステージ通過点をリアルタイムで曲線グラフ上に可視化。',
+              en: 'Draws a live ADSR curve with an animated playhead tracking the active Attack/Decay/Sustain/Release phase.'
+            }
+          ]
+        },
+        matrix: {
+          img: 'screenshots/wavetable-matrix.jpg',
+          subtitle: 'VIEW 10 // MATRIX: 18 SLOTS (12 SOURCES → 30 DESTINATIONS)',
+          captionRight: 'PER-SLOT UNI / BI POLARITY + LIVE KNOB ARCS',
+          badge: 'MODULE // 10 MATRIX',
+          tag: '18 SLOTS',
+          title: {
+            ja: 'MATRIX タブ：18スロット・極性独立モジュレーション',
+            en: 'MATRIX TAB: 18-Slot Modulation Matrix (12 → 30)'
+          },
+          desc: {
+            ja: '12ソース（ENV×3, LFO×3, MSEG×2, Vel, Vel>n, Trig.Ran等）から30の宛先へ2カラム・18スロットでルーティング。スロットごとにUNI/BI極性を独立切替でき、変調ノブには白いライブアークが描画されます。',
+            en: '2-column 18-slot matrix routing 12 sources to 30 destinations with per-slot UNI/BI polarity switches and real-time white modulation arcs around every target knob.'
+          },
+          bullets: [
+            {
+              label: '01 // 12 VERSATILE SOURCES',
+              ja: 'Mod Env 1–3, LFO 1–3, MSEG 1–2, Velocity, Vel>n（強打ゲート）, Trig.Ran（ノート毎ランダムS&H）。',
+              en: 'Includes Mod Env 1–3, LFO 1–3, MSEG 1–2, Velocity, Velocity-gated Vel>n, and per-note Trig.Ran.'
+            },
+            {
+              label: '02 // 30 SYNTH & FX DESTINATIONS',
+              ja: 'WT Position/FM/Morph A-C、Dual Filter、Pitch、Distortion、Color Mix、LFO Rateまで網羅。',
+              en: 'Targets WT Position, FM, Morph A/B/C, both Filters, Pitch, Distortion, Color Mix, and LFO Rates.'
+            },
+            {
+              label: '03 // PER-SLOT UNI / BI POLARITY',
+              ja: '同じLFOソースをあるスロットでは片側（UNI）、別スロットでは両極（BI）として同時運用可能。',
+              en: 'Switch each lane independently between Unipolar and Bipolar even when sharing the same source.'
+            },
+            {
+              label: '04 // LIVE WHITE ARC FEEDBACK',
+              ja: '変調された全ノブに到達可能範囲を示す白いアークと現在値ドットを常時描画。',
+              en: 'Draws a crisp white modulation range arc and animated effective-value dot on every modulated knob.'
+            }
+          ]
+        },
+        formula: {
+          img: 'screenshots/wavetable-formula.jpg',
+          subtitle: 'VIEW 11 // FORMULA GENERATOR: REAL-TIME MATH WAVETABLE SYNTH',
+          captionRight: 'TERNARY (? :) + 3 MOD SLOTS (x/X/y/Y) + WAV EXPORT',
+          badge: 'MODULE // 11 FORMULA',
+          tag: 'MATH ENGINE',
+          title: {
+            ja: 'FORMULA エディタ：数式から生み出す無限のオリジナル波形',
+            en: 'FORMULA EDITOR: Real-Time Mathematical Wavetable Generator'
+          },
+          desc: {
+            ja: 'WT BROWSE内に統合された数式ウェーブテーブル生成器。三項演算子（? :）・比較・論理演算子に対応し、3基のMODスロット（x/X/y/Y）でフレーム変調波形をリアルタイム生成＆1クリックWAV書き出しできます。',
+            en: 'Built inside WT BROWSE: synthesize custom wavetables from mathematical expressions with ternary/logic operators, 3 dynamic MOD slots (x/X/y/Y), live mini-scope, and 1-click WAV export.'
+          },
+          bullets: [
+            {
+              label: '01 // ADVANCED MATH & TERNARY LOGIC',
+              ja: '三項演算子(? :)・比較(<, >, ==, !=)・論理(&&, ||)をサポート。PWMやクリップ波形も1行の数式で記述。',
+              en: 'Supports ternary (? :), comparison (<, >, <=, >=, ==, !=), and logical (&&, ||) operators in real time.'
+            },
+            {
+              label: '02 // 3 MOD SLOTS (x / X / y / Y)',
+              ja: 'x(位相傾き)・X(位相窓×Pos連動)・y(静的オフセット)・Y(フレームy勾配)の4状態で数式を動的変調。',
+              en: '4-state link modes (x phase slope, X window×Pos, y static offset, Y frame gradient) inject live math.'
+            },
+            {
+              label: '03 // LIVE MINI-SCOPE & 1-CLICK APPLY',
+              ja: '数式を入力しながら即座に波形をプレビューし、ワンクリックで現在のOSCテーブルへ反映可能。',
+              en: 'Live mini-scope previews your equation as you type and updates the oscillator wavetable in 1 click.'
+            },
+            {
+              label: '04 // DIRECT WAV EXPORT',
+              ja: '数式で創り出したお気に入りのウェーブテーブルは標準WAVファイルとしてエクスポート保存可能。',
+              en: 'Export any custom formula-generated wavetable directly to WAV for reuse or sharing.'
+            }
+          ]
+        },
+        config: {
+          img: 'screenshots/wavetable-config.jpg',
+          subtitle: 'VIEW 12 // CONFIG: 82 SCALES, 10 THEMES & LIVE ROUTING MAP',
+          captionRight: '75%–200% VECTOR SCALING // 10 COLOR THEMES',
+          badge: 'MODULE // 12 CONFIG',
+          tag: 'SYSTEM & UI',
+          title: {
+            ja: 'CONFIG タブ：82スケール・10カラーテーマ・信号フロー図',
+            en: 'CONFIG TAB: 82 Scales, 10 Themes & Live Signal-Flow Diagram'
+          },
+          desc: {
+            ja: 'ソーススムージング、82種のグローバルスケール量子化（日本音階含む）、10カラーテーマ切替、そしてOSC/SUBの現在ルーティングをリアルタイム表示するライブ信号フロー図を統合しています。',
+            en: 'Configures source smoothing, 82-scale global quantization (including Japanese scales), 10 color themes across all 11 tabs, and a live OSC/SUB signal-flow diagram.'
+          },
+          bullets: [
+            {
+              label: '01 // 82 GLOBAL SCALES (ARP SYNCED)',
+              ja: '西洋旋法・ペンタトニック・平調子/陰旋法/岩戸など日本音階・コード構成音まで82種をライブ表示。',
+              en: '82 Western, Pentatonic, Japanese (Hirajoshi, In-Sen, Iwato), Symmetric, and Chord scales synced with ARP.'
+            },
+            {
+              label: '02 // 10 FULL-GUI COLOR THEMES',
+              ja: 'Midnight, Sakura, Ocean, Forest, Sunset, Mono, Neon, Vaporwave, Amber, Arcticの10テーマが全11タブへ反映。',
+              en: '10 themes (Midnight, Sakura, Ocean, Vaporwave, Arctic, etc.) restyle every dial, scope, and tab.'
+            },
+            {
+              label: '03 // SOURCE SMOOTHING & VEL GATE',
+              ja: 'Velocity / Vel>n(閾値1–127) / Trig.Ranそれぞれに独立した1次スムージングを設定可能。',
+              en: 'Independent one-pole smoothing for Velocity, Vel>n (threshold 1–127), and per-note Trig.Ran.'
+            },
+            {
+              label: '04 // LIVE SIGNAL-FLOW & 75–200% UI',
+              ja: 'OSCからLimiterまでのOSC/SUB分離経路を可視化。75%〜200%の完全ベクターUIスケーリング対応。',
+              en: 'Visualizes live OSC/SUB routing from oscillator to limiter, with razor-sharp 75%–200% HiDPI scaling.'
+            }
+          ]
+        }
+      };
+
+      const buttons = document.querySelectorAll('.gui-tab-btn');
+      const imgEl = document.getElementById('gui-preview-img');
+      const subtitleEl = document.getElementById('deck-tab-subtitle');
+      const capRightEl = document.getElementById('gui-caption-right');
+      const badgeEl = document.getElementById('panel-badge');
+      const tagEl = document.getElementById('panel-tag');
+      const titleEl = document.getElementById('panel-title');
+      const descEl = document.getElementById('panel-desc');
+      const bulletsEl = document.getElementById('panel-bullets');
+
+      function getActiveLang() {
+        return (window.OTODESK_I18N && window.OTODESK_I18N.getLang()) || document.documentElement.getAttribute('data-lang') || 'ja';
+      }
+
+      function renderTab(key, shouldScroll) {
+        const d = TAB_DATA[key];
+        if (!d) return;
+        currentTabKey = key;
+        const lang = getActiveLang() === 'en' ? 'en' : 'ja';
+
+        if (imgEl && imgEl.getAttribute('src') !== d.img) imgEl.src = d.img;
+        if (subtitleEl) subtitleEl.textContent = d.subtitle;
+        if (capRightEl) capRightEl.textContent = d.captionRight;
+        if (badgeEl) badgeEl.textContent = d.badge;
+        if (tagEl) tagEl.textContent = d.tag;
+        if (titleEl) titleEl.textContent = d.title[lang];
+        if (descEl) descEl.textContent = d.desc[lang];
+
+        if (bulletsEl) {
+          bulletsEl.innerHTML = d.bullets.map(b => `
+            <div class="flex-1 flex flex-col justify-center px-space-sm py-2 bg-black/45 border-l-4 border-primary">
+              <span class="font-label-md text-xs text-primary uppercase font-bold block mb-0.5">${b.label}</span>
+              <span class="font-body-sm text-xs text-inverse-on-surface leading-snug block">${b[lang]}</span>
+            </div>
+          `).join('');
+        }
+
+        if (shouldScroll) {
+          const rackFrame = document.getElementById('rack-deck-frame');
+          if (rackFrame) {
+            const rect = rackFrame.getBoundingClientRect();
+            const headerOffset = 116;
+            if (rect.top < headerOffset || rect.bottom > window.innerHeight) {
+              const targetY = window.scrollY + rect.top - headerOffset - 8;
+              window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+            }
+          }
+        }
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-tab');
+          if (!TAB_DATA[key]) return;
+          buttons.forEach(b => {
+            b.className = 'gui-tab-btn px-2 py-1 bg-white/10 hover:bg-white/20 text-inverse-on-surface font-bold uppercase transition-colors cursor-pointer';
+          });
+          btn.className = 'gui-tab-btn px-2 py-1 bg-primary text-on-primary font-bold uppercase transition-colors cursor-pointer';
+          renderTab(key, true);
+        });
+      });
+
+      window.addEventListener('otodesk:langchange', () => {
+        renderTab(currentTabKey, false);
+      });
+
+      renderTab('main', false);
+    })();
+  </script>
 </body>
 </html>
