@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
   <meta content="web_standard" name="shell-type" />
-  <title>WAVETABLE v1.1.3 // Polyphonic Wavetable Synthesizer | OTODESK</title>
+  <title>WAVETABLE v1.1.5 // Polyphonic Wavetable Synthesizer | OTODESK</title>
   <link href="https://fonts.googleapis.com" rel="preconnect" />
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet" />
@@ -162,10 +162,12 @@
             <span class="material-symbols-outlined text-[15px]">arrow_back</span>
             <span data-i18n-ja="プラグイン一覧" data-i18n-en="ALL PLUGINS">プラグイン一覧</span>
           </a>
-          <span class="font-label-md text-label-md uppercase px-space-sm py-1.5 bg-surface-container-high text-secondary flex items-center gap-space-xs font-bold cursor-not-allowed select-none">
-            <span class="material-symbols-outlined text-[15px]">schedule</span>
-            <span>COMING SOON...</span>
-            <span class="bg-primary text-on-primary px-1 py-0.5 text-[9px] font-bold">FREE</span>
+          <span class="font-label-md text-label-md uppercase px-space-sm py-1.5 bg-primary hover:bg-primary-container text-on-primary flex items-center gap-space-xs font-bold transition-colors">
+            <a href="https://github.com/OTODESK4193/Wavetable/releases" target="_blank" rel="noopener noreferrer" class="flex items-center gap-space-xs">
+              <span class="material-symbols-outlined text-[15px]">download</span>
+              <span>GITHUB DL</span>
+              <span class="bg-on-surface text-surface px-1 py-0.5 text-[9px] font-bold">FREE</span>
+            </a>
           </span>
         </div>
       </div>
@@ -199,8 +201,8 @@
       <section class="w-full bg-surface-container-low px-gutter lg:px-margin-lg py-space-sm border-b border-surface-container-high">
         <div class="flex flex-wrap items-center justify-between gap-space-sm font-label-sm text-label-sm uppercase">
           <div class="flex items-center gap-space-sm">
-            <span class="font-bold text-on-surface">WAVETABLE V1.1.3</span>
-            <span class="bg-primary text-on-primary px-space-xs py-0.5 font-bold">FREE // COMING SOON</span>
+            <span class="font-bold text-on-surface">WAVETABLE V1.1.5</span>
+            <span class="bg-primary text-on-primary px-space-xs py-0.5 font-bold">FREE // OUT NOW</span>
           </div>
           <div class="flex items-center gap-space-md text-tertiary overflow-x-auto no-scrollbar whitespace-nowrap">
             <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-primary inline-block"></span> 3-STAGE MORPH × 19 MODES</span>
@@ -272,7 +274,7 @@
             </div>
           </div>
 
-          <!-- Right Column: FREE Acquisition Module (Coming Soon + Embedded Guide Jump) -->
+          <!-- Right Column: FREE Acquisition & Direct Download Module -->
           <div class="lg:col-span-4 flex flex-col bg-surface-container-lowest p-space-md shadow-md border border-surface-container-highest">
             <div class="flex items-center justify-between pb-space-sm bg-surface-container-low p-space-sm">
               <span class="font-label-sm text-label-sm uppercase font-bold text-on-surface">DIRECT DISTRIBUTION</span>
@@ -283,8 +285,8 @@
               <div class="flex items-baseline gap-space-sm">
                 <span class="font-headline-xl text-headline-xl text-primary tracking-tighter leading-none font-extrabold">FREE</span>
                 <span class="font-label-lg text-label-lg uppercase text-on-surface font-bold"
-                      data-i18n-ja="¥0 // 完全無料配布予定"
-                      data-i18n-en="$0 // 100% FREE RELEASE">¥0 // 完全無料配布予定</span>
+                      data-i18n-ja="¥0 // 完全無料配布"
+                      data-i18n-en="$0 // 100% FREE DOWNLOAD">¥0 // 完全無料配布</span>
               </div>
               <span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wide"
                     data-i18n-ja="ABLETON LIVE 11/12 動作確認済み // WINDOWS 10/11 64-BIT"
@@ -294,10 +296,11 @@
             </div>
 
             <div class="flex flex-col gap-space-xs">
-              <button disabled class="w-full bg-surface-container-highest text-secondary py-space-md font-label-lg text-label-lg uppercase font-bold tracking-wider flex items-center justify-center gap-space-sm cursor-not-allowed select-none border border-outline-variant/40">
-                <span class="material-symbols-outlined text-lg">schedule</span>
-                COMING SOON... // FREE RELEASE
-              </button>
+              <a href="https://github.com/OTODESK4193/Wavetable/releases" target="_blank" rel="noopener noreferrer"
+                 class="w-full bg-primary hover:bg-primary-container text-on-primary py-space-md font-label-lg text-label-lg uppercase font-bold tracking-wider flex items-center justify-center gap-space-sm transition-colors">
+                <span class="material-symbols-outlined text-lg">download</span>
+                <span data-i18n-ja="無料ダウンロード (GITHUB)" data-i18n-en="FREE DOWNLOAD (GITHUB)">無料ダウンロード (GITHUB)</span>
+              </a>
               <a href="#function-guide" class="w-full bg-on-surface hover:bg-primary text-surface py-space-sm font-label-md text-label-md uppercase font-bold tracking-wide flex items-center justify-center gap-space-xs transition-colors cursor-pointer">
                 <span class="material-symbols-outlined text-sm">menu_book</span>
                 <span data-i18n-ja="かんたん機能ガイドを読む（ページ内埋め込み）" data-i18n-en="READ EMBEDDED FUNCTION GUIDE">かんたん機能ガイドを読む（ページ内埋め込み）</span>
@@ -328,7 +331,7 @@
               </div>
               <div class="flex items-center justify-between">
                 <span>VERSION / SCALING:</span>
-                <span class="text-primary font-bold">v1.1.3 // 75% – 200% + 10 THEMES</span>
+                <span class="text-primary font-bold">v1.1.5 // 75% – 200% + 11 THEMES</span>
               </div>
             </div>
 
@@ -350,7 +353,7 @@
               <span class="w-2 h-2 bg-primary"></span> INTERACTIVE DECK
             </span>
             <h2 class="font-headline-md text-xl sm:text-2xl uppercase tracking-tight text-on-surface font-bold">
-              WAVETABLE v1.1.3 12-VIEW WORKSTATION DECK
+              WAVETABLE v1.1.5 12-VIEW WORKSTATION DECK
             </h2>
           </div>
           <div class="flex items-center gap-space-xs font-label-sm text-label-sm uppercase">
@@ -365,7 +368,7 @@
           <div class="flex flex-col gap-2 pb-space-xs bg-surface-container-highest/10 px-space-sm py-2 mb-space-sm font-label-sm text-label-sm uppercase text-tertiary-fixed border-b border-white/10">
             <div class="flex flex-wrap items-center justify-between gap-space-xs">
               <div class="flex items-center gap-space-sm">
-                <span class="bg-primary text-on-primary px-space-xs py-0.5 font-bold">WAVETABLE v1.1.3</span>
+                <span class="bg-primary text-on-primary px-space-xs py-0.5 font-bold">WAVETABLE v1.1.5</span>
                 <span class="text-inverse-on-surface font-bold hidden sm:inline" id="deck-tab-subtitle">VIEW 01 // MAIN: OSCILLATOR, 3-STAGE MORPH &amp; 12-VOICE UNISON</span>
               </div>
               <span class="text-[10px] text-primary font-bold tracking-wider">12 VIEWS AVAILABLE</span>
@@ -525,14 +528,14 @@
                 <span class="bg-surface-container px-space-xs py-0.5 text-on-surface font-bold">12 LOG TYPES</span>
               </div>
               <h3 class="font-headline-sm text-headline-sm uppercase text-on-surface font-bold mt-space-xs"
-                  data-i18n-ja="v1.1.3 対数刷新 12種デュアルフィルター"
-                  data-i18n-en="v1.1.3 True-Log 12-Type Dual Filter">
-                v1.1.3 対数刷新 12種デュアルフィルター
+                  data-i18n-ja="対数刷新 12種デュアルフィルター"
+                  data-i18n-en="True-Log 12-Type Dual Filter">
+                対数刷新 12種デュアルフィルター
               </h3>
               <p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs leading-relaxed"
-                 data-i18n-html-ja="Ladder、Vowel、Comb+、Phaser、Diode Acid、Drive SVFなど<strong>12タイプ×2基（直列/並列）</strong>。v1.1.3で20Hz–20kHz真の対数スケーリングと未使用ノブ自動グレーアウトを実装。"
-                 data-i18n-html-en="<strong>Dual 12-type filters</strong> (Ladder, Vowel, Comb+, Phaser, Diode Acid, Drive SVF) upgraded in v1.1.3 with true 20 Hz–20 kHz logarithmic cutoff scaling and context-aware controls.">
-                Ladder、Vowel、Comb+、Phaser、Diode Acid、Drive SVFなど<strong>12タイプ×2基（直列/並列）</strong>。v1.1.3で20Hz–20kHz真の対数スケーリングと未使用ノブ自動グレーアウトを実装。
+                 data-i18n-html-ja="Ladder、Vowel、Comb+、Phaser、Diode Acid、Drive SVFなど<strong>12タイプ×2基（直列/並列）</strong>。20Hz–20kHz真の対数スケーリングと未使用ノブ自動グレーアウトを実装。"
+                 data-i18n-html-en="<strong>Dual 12-type filters</strong> (Ladder, Vowel, Comb+, Phaser, Diode Acid, Drive SVF) with true 20 Hz–20 kHz logarithmic cutoff scaling and context-aware controls.">
+                Ladder、Vowel、Comb+、Phaser、Diode Acid、Drive SVFなど<strong>12タイプ×2基（直列/並列）</strong>。20Hz–20kHz真の対数スケーリングと未使用ノブ自動グレーアウトを実装。
               </p>
             </div>
             <div class="mt-space-md pt-space-xs border-t border-surface-container-high flex items-center justify-between font-label-sm text-label-sm uppercase">
@@ -746,7 +749,7 @@
           <div class="bg-surface-container-lowest p-space-lg shadow-sm border border-surface-container-high flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between font-label-sm text-label-sm uppercase text-tertiary mb-space-sm">
-                <span>KERNEL 03 // V1.1.3 FILTER OVERHAUL</span>
+                <span>KERNEL 03 // FILTER OVERHAUL</span>
                 <span class="text-primary font-bold">TRUE LOGARITHMIC</span>
               </div>
               <h3 class="font-headline-sm text-headline-sm uppercase text-on-surface font-bold"
@@ -776,7 +779,7 @@
         <!-- Signal Flow Diagram Box -->
         <div class="mt-space-lg bg-inverse-surface text-inverse-on-surface p-space-lg border border-on-surface">
           <div class="flex items-center justify-between pb-space-sm mb-space-sm border-b border-white/10 font-label-sm text-label-sm uppercase">
-            <span class="text-primary font-bold">// COMPLETE INTERNAL SIGNAL FLOW (v1.1.3)</span>
+            <span class="text-primary font-bold">// COMPLETE INTERNAL SIGNAL FLOW (v1.1.5)</span>
             <span class="text-tertiary-fixed">INDEPENDENT OSC / SUB ROUTING ON EVERY STAGE</span>
           </div>
           <pre class="font-body-sm text-xs sm:text-body-sm text-inverse-on-surface overflow-x-auto leading-relaxed">MIDI In ──► [Arpeggiator / Step Sequencer] (25 Patterns · 32-Step Euclid · 5-Tier 16-Step Seq · 82 Scales)
@@ -810,27 +813,49 @@
               <span>// VISUAL &amp; SOUND WALKTHROUGH</span>
             </div>
             <h2 class="font-headline-lg text-2xl sm:text-headline-lg uppercase tracking-tight text-on-surface mt-1 font-bold"
-                data-i18n-ja="YOUTUBE SHOWCASE // 映像デモンストレーション"
-                data-i18n-en="YOUTUBE SHOWCASE // OFFICIAL VIDEO DEMO">
-              YOUTUBE SHOWCASE // 映像デモンストレーション
+                data-i18n-ja="YOUTUBE SHOWCASE // デモ＆詳細解説動画"
+                data-i18n-en="YOUTUBE SHOWCASE // DEMO &amp; FULL GUIDE VIDEOS">
+              YOUTUBE SHOWCASE // デモ＆詳細解説動画
             </h2>
           </div>
           <span class="font-label-sm text-label-sm uppercase bg-surface-container px-space-sm py-1 text-primary font-bold">
-            OFFICIAL DEMO (16:9 HD)
+            OFFICIAL DEMO &amp; FULL GUIDE (16:9 HD)
           </span>
         </div>
 
-        <!-- 16:9 YouTube Embed Frame -->
-        <div class="w-full bg-inverse-surface text-inverse-on-surface p-space-md shadow-md border border-surface-container-highest">
-          <div class="relative w-full aspect-video bg-black border border-white/15 overflow-hidden">
-            <iframe
-              class="w-full h-full"
-              src="https://www.youtube.com/embed/HNKUTONbrgI?rel=0&amp;modestbranding=1"
-              title="WAVETABLE v1.1.3 — Official Demo &amp; Sound Walkthrough"
-              frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen
-            ></iframe>
+        <!-- Dual 16:9 YouTube Embed Frame -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-space-md">
+          <div class="bg-inverse-surface text-inverse-on-surface p-space-sm shadow-md border border-surface-container-highest">
+            <div class="font-label-sm text-label-sm uppercase text-tertiary-fixed pb-space-xs flex items-center justify-between">
+              <span class="text-primary font-bold">01 // OFFICIAL SOUND DEMO</span>
+              <span>YOUTUBE HD</span>
+            </div>
+            <div class="relative w-full aspect-video bg-black border border-white/10 overflow-hidden">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/HNKUTONbrgI?rel=0&amp;modestbranding=1"
+                title="WAVETABLE v1.1.5 — Official Sound Demo"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+          <div class="bg-inverse-surface text-inverse-on-surface p-space-sm shadow-md border border-surface-container-highest">
+            <div class="font-label-sm text-label-sm uppercase text-tertiary-fixed pb-space-xs flex items-center justify-between">
+              <span class="text-primary font-bold">02 // FULL GUIDE &amp; FEATURE WALKTHROUGH</span>
+              <span>YOUTUBE HD</span>
+            </div>
+            <div class="relative w-full aspect-video bg-black border border-white/10 overflow-hidden">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/rinoGgHa-y4?rel=0&amp;modestbranding=1"
+                title="WAVETABLE v1.1.5 — Full Guide &amp; Feature Walkthrough"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              ></iframe>
+            </div>
           </div>
         </div>
       </section>
@@ -859,7 +884,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-b border-white/10 font-label-sm text-label-sm uppercase text-tertiary-fixed">
             <span class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
-              <strong class="text-white">WAVETABLE V1.1.3 // EMBEDDED GUIDE</strong>
+              <strong class="text-white">WAVETABLE V1.1.5 // EMBEDDED GUIDE</strong>
             </span>
             <span data-i18n-ja="フレーム内をスクロールして全11タブ・数式・プリセット解説を閲覧できます" data-i18n-en="Scroll inside the frame to read complete knob-by-knob documentation">
               フレーム内をスクロールして全11タブ・数式・プリセット解説を閲覧できます
@@ -886,9 +911,9 @@
                 動作環境・システム要件（Windows / Ableton Live 動作確認済み）
               </h3>
               <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed"
-                 data-i18n-html-ja="本プラグインは <strong>Windows 10 / 11 (64-bit)</strong> および <strong>Ableton Live 11 / 12</strong> にて動作確認済みです。<code>Wavetable1.1.3.vst3</code> を <code>C:\Program Files\Common Files\VST3\</code> へコピーして再スキャンするだけで動作します（旧バージョンやBassSynthと共存可能）。"
-                 data-i18n-html-en="Verified on <strong>Windows 10 / 11 (64-bit)</strong> and <strong>Ableton Live 11 / 12</strong>. Copy <code>Wavetable1.1.3.vst3</code> to <code>C:\Program Files\Common Files\VST3\</code> and rescan (coexists cleanly with BassSynth).">
-                本プラグインは <strong>Windows 10 / 11 (64-bit)</strong> および <strong>Ableton Live 11 / 12</strong> にて動作確認済みです。<code>Wavetable1.1.3.vst3</code> を <code>C:\Program Files\Common Files\VST3\</code> へコピーして再スキャンするだけで動作します（旧バージョンやBassSynthと共存可能）。
+                 data-i18n-html-ja="本プラグインは <strong>Windows 10 / 11 (64-bit)</strong> および <strong>Ableton Live 11 / 12</strong> にて動作確認済みです。<code>Wavetable1.1.5.vst3</code> を <code>C:\Program Files\Common Files\VST3\</code> へコピーして再スキャンするだけで動作します（旧バージョンやBassSynthと共存可能）。"
+                 data-i18n-html-en="Verified on <strong>Windows 10 / 11 (64-bit)</strong> and <strong>Ableton Live 11 / 12</strong>. Copy <code>Wavetable1.1.5.vst3</code> to <code>C:\Program Files\Common Files\VST3\</code> and rescan (coexists cleanly with BassSynth).">
+                本プラグインは <strong>Windows 10 / 11 (64-bit)</strong> および <strong>Ableton Live 11 / 12</strong> にて動作確認済みです。<code>Wavetable1.1.5.vst3</code> を <code>C:\Program Files\Common Files\VST3\</code> へコピーして再スキャンするだけで動作します（旧バージョンやBassSynthと共存可能）。
               </p>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm font-label-sm text-label-sm uppercase text-on-surface w-full lg:w-auto">
@@ -915,22 +940,23 @@
         <!-- Colossal Closing Banner -->
         <div class="mt-space-md bg-on-surface text-on-primary p-space-xl flex flex-col md:flex-row items-center justify-between gap-space-lg">
           <div class="flex flex-col gap-space-xs text-left w-full md:w-auto">
-            <span class="font-label-sm text-label-sm uppercase text-primary font-bold">FREE MONSTER SYNTH // COMING SOON</span>
+            <span class="font-label-sm text-label-sm uppercase text-primary font-bold">FREE MONSTER SYNTH // v1.1.5 OUT NOW</span>
             <h2 class="font-headline-lg text-2xl sm:text-headline-lg uppercase tracking-tighter text-on-primary font-extrabold">
               UNLEASH INFINITE WAVETABLE EVOLUTION. 100% FREE.
             </h2>
             <span class="font-body-sm text-body-sm text-tertiary-fixed"
-                  data-i18n-ja="20内蔵ウェーブテーブル＆28埋め込みプリセット同梱。完全無料で近日公開予定。"
-                  data-i18n-en="Includes 20 embedded wavetables and 28 curated factory presets. Releasing soon completely free.">
-              20内蔵ウェーブテーブル＆28埋め込みプリセット同梱。完全無料で近日公開予定。
+                  data-i18n-ja="20内蔵ウェーブテーブル＆28埋め込みプリセット同梱。サブスクリプション不要・完全無料でGitHubから配布中。"
+                  data-i18n-en="Includes 20 embedded wavetables and 28 curated factory presets. No subscriptions, no paywalls — free on GitHub.">
+              20内蔵ウェーブテーブル＆28埋め込みプリセット同梱。サブスクリプション不要・完全無料でGitHubから配布中。
             </span>
           </div>
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-sm w-full md:w-auto shrink-0">
-            <button disabled class="bg-surface-container-highest/25 text-tertiary-fixed px-space-xl py-space-md font-label-lg text-label-lg uppercase font-bold tracking-wider cursor-not-allowed select-none text-center flex items-center justify-center gap-2 border border-white/15">
-              <span class="material-symbols-outlined text-lg">schedule</span>
-              <span>COMING SOON... // FREE</span>
-            </button>
-            <a href="index.html#plugins" class="bg-primary hover:bg-primary-container text-on-primary px-space-lg py-space-md font-label-md text-label-md uppercase font-bold transition-colors cursor-pointer text-center flex items-center justify-center">
+            <a href="https://github.com/OTODESK4193/Wavetable/releases" target="_blank" rel="noopener noreferrer"
+               class="bg-primary hover:bg-primary-container text-on-primary px-space-xl py-space-md font-label-lg text-label-lg uppercase font-bold tracking-wider transition-colors text-center flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-lg">download</span>
+              <span data-i18n-ja="FREE DOWNLOAD (GITHUB)" data-i18n-en="FREE DOWNLOAD (GITHUB)">FREE DOWNLOAD (GITHUB)</span>
+            </a>
+            <a href="index.html#plugins" class="bg-surface-container-highest/20 hover:bg-surface-container-highest/30 text-on-primary px-space-lg py-space-md font-label-md text-label-md uppercase font-bold transition-colors cursor-pointer text-center flex items-center justify-center border border-white/15">
               BACK TO ALL PLUGINS
             </a>
           </div>
@@ -953,7 +979,7 @@
           </p>
           <div class="flex items-center gap-space-xs font-label-sm text-label-sm text-tertiary uppercase">
             <span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
-            STATUS: WAVETABLE v1.1.3 COMING SOON
+            STATUS: WAVETABLE v1.1.5 OUT NOW
           </div>
         </div>
 
@@ -1051,12 +1077,12 @@
           badge: 'MODULE // 02 FILTER',
           tag: '12 TYPES ×2',
           title: {
-            ja: 'FILTER タブ：v1.1.3対数刷新 12種デュアルフィルター',
-            en: 'FILTER TAB: v1.1.3 True-Log 12-Type Dual Filter'
+            ja: 'FILTER タブ：対数刷新 12種デュアルフィルター',
+            en: 'FILTER TAB: True-Log 12-Type Dual Filter'
           },
           desc: {
-            ja: 'A/Bの2基に各12タイプのフィルターを装備。v1.1.3で20Hz–20kHzの真の対数カットオフ、200Hz–4kHzスイートスポット強調カーブ、未使用ノブ自動無効化、直列/並列シンメトリックルーティングへ進化しました。',
-            en: 'Two independent 12-mode filters upgraded in v1.1.3 with true 20 Hz–20 kHz logarithmic cutoff scaling synced 1:1 to the curve display, auto-disabled unused knobs, and symmetric serial/parallel routing.'
+            ja: 'A/Bの2基に各12タイプのフィルターを装備。20Hz–20kHzの真の対数カットオフ、200Hz–4kHzスイートスポット強調カーブ、未使用ノブ自動無効化、直列/並列シンメトリックルーティングを実装しました。',
+            en: 'Two independent 12-mode filters featuring true 20 Hz–20 kHz logarithmic cutoff scaling synced 1:1 to the curve display, auto-disabled unused knobs, and symmetric serial/parallel routing.'
           },
           bullets: [
             {
@@ -1416,17 +1442,17 @@
         },
         config: {
           img: 'screenshots/wavetable-config.jpg',
-          subtitle: 'VIEW 12 // CONFIG: 82 SCALES, 10 THEMES & LIVE ROUTING MAP',
-          captionRight: '75%–200% VECTOR SCALING // 10 COLOR THEMES',
+          subtitle: 'VIEW 12 // CONFIG: 82 SCALES, 11 THEMES & LIVE ROUTING MAP',
+          captionRight: '75%–200% VECTOR SCALING // 11 COLOR THEMES',
           badge: 'MODULE // 12 CONFIG',
           tag: 'SYSTEM & UI',
           title: {
-            ja: 'CONFIG タブ：82スケール・10カラーテーマ・信号フロー図',
-            en: 'CONFIG TAB: 82 Scales, 10 Themes & Live Signal-Flow Diagram'
+            ja: 'CONFIG タブ：82スケール・11カラーテーマ・信号フロー図',
+            en: 'CONFIG TAB: 82 Scales, 11 Themes & Live Signal-Flow Diagram'
           },
           desc: {
-            ja: 'ソーススムージング、82種のグローバルスケール量子化（日本音階含む）、10カラーテーマ切替、そしてOSC/SUBの現在ルーティングをリアルタイム表示するライブ信号フロー図を統合しています。',
-            en: 'Configures source smoothing, 82-scale global quantization (including Japanese scales), 10 color themes across all 11 tabs, and a live OSC/SUB signal-flow diagram.'
+            ja: 'ソーススムージング、82種のグローバルスケール量子化（日本音階含む）、Ableton Light含む11カラーテーマ切替、そしてOSC/SUBの現在ルーティングをリアルタイム表示するライブ信号フロー図を統合しています。',
+            en: 'Configures source smoothing, 82-scale global quantization (including Japanese scales), 11 color themes (including Ableton Light) across all 11 tabs, and a live OSC/SUB signal-flow diagram.'
           },
           bullets: [
             {
