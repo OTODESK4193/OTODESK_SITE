@@ -260,30 +260,30 @@ window.PLUGINS = [
     category: { en: "28-Model Real-Time Morphing Filter", jp: "28モデル・リアルタイムモーフィング・フィルター" },
     type: "Effect",
     year: "2026",
-    version: "1.1.0",
+    version: "2.0.0",
     status: "Released",
     comingSoon: false,
     featured: true,
     featureUrl: "quad-morph.html",
-    downloadUrl: "https://github.com/OTODESK4193/QuadMorphFilter/releases/",
+    downloadUrl: "https://github.com/OTODESK4193/QuadMorphFilter/releases",
     sourceUrl: "https://github.com/OTODESK4193/QuadMorphFilter",
-    screenshot: "screenshots/quad-morph.jpg?v=1.1.0",
+    screenshot: "screenshots/quad-morph-main.jpg?v=2.0.0",
     tagline: {
-      en: "Dance, Filters! Command every spatial frequency.",
-      jp: "踊れ、フィルター！あらゆる空間周波数を支配する。"
+      en: "Turn Ordinary Drums Into a Monster with 4-Layer Morphing — 28 Models × XY Morph × 5 LFOs.",
+      jp: "普通のドラムが、4 層モーフで怪物に化ける — 音に動きを！4 つのフィルターを、空間で操る。"
     },
     description: {
-      en: "Version 1.1.0 update! Massive usability & audio quality upgrades with 200 factory presets and a rebuilt FILTER / MOD / OUT tabbed UI. 28 handcrafted filter models (Moog Ladder, TB-303, Z-Plane, Bode) morphable in real time on an XY pad with 19 LFO waveforms and 10 color themes.",
-      jp: "v1.1.0大型アップデート！使いやすさと音質が向上し、200種類のファクトリープリセットを新搭載。FILTER / MOD / OUT のタブ構成へUIを全面刷新。28個のハンドクラフト・フィルター（Moog, TB-303, Z-Plane, Bode等）を19種LFOと10カラーテーマで操る最高峰モーフィングフィルター。"
+      en: "Version 2.0.0 major milestone! Full mathematical DSP re-audit of all 28 ZDF/TPT filter algorithms built on JUCE 9.0.4. Adds a Hybrid ADAA1 Clipper + 4× True-Peak Lookahead Limiter, unified 19-waveform 5-LFO engine, Envelope Follower Attack/Release, WCAG-audited Ableton Light default theme, and 224 factory presets (with 24 new V2 Showcase patches).",
+      jp: "V2.0.0メジャーアップデート！全28モデルのZDF/TPTフィルターを数学的に全面再監査し、JUCE 9.0.4へ刷新。ハイブリッドADAA1クリッパー＋4×トゥルーピーク先読みリミッター、全19波形統一の5基LFO＆エンベロープフォロワー（Atk/Rel）、Ableton Light標準テーマ、224ファクトリープリセット（新設V2 Showcase 24種含む）を搭載。"
     },
     features: [
-      { en: "200 factory presets included — massive expansion of production-ready patches", jp: "200種類のファクトリープリセット標準搭載 — 即戦力サウンドを大量追加" },
-      { en: "28 handcrafted filter models — Ladder / SVF / Analog / Digital / Spectral", jp: "28個のハンドクラフト・フィルター — Ladder／SVF／Analog／Digital／Spectral" },
-      { en: "Rebuilt FILTER / MOD / OUT tabbed UI layout & 10 color themes", jp: "FILTER / MOD / OUT タブ構成UIへ刷新 ＆ 10カラーテーマ切り替え" },
-      { en: "Real-time 4-way XY morphing with equal-power blending", jp: "リアルタイム4ウェイXYモーフィング (イコールパワーブレンド)" },
-      { en: "19 LFO waveforms + 5 modulation engines (LFO1-5) + hand-drawn LFO", jp: "19種LFO ＋ 5種モジュレーション・エンジン ＋ 手書きLFO記録" },
-      { en: "Expanded live frequency response graph with compressed dB axis", jp: "描画領域を拡大したリアルタイム周波数応答グラフ (dB軸対数圧縮)" },
-      { en: "4× oversampling, ADAA anti-aliasing & Automatic Gain Compensation", jp: "4倍オーバーサンプリング、ADAA アンチエイリアス ＆ AGC音量補正" }
+      { en: "28 re-audited ZDF/TPT filter models across 6 DSP categories", jp: "全6カテゴリ28モデルのZDF/TPTフィルターをV2.0.0で全面再監査" },
+      { en: "Real-time 4-layer XY morphing (Equal Power / Linear / Smoothstep / Radial) with auto OS latency alignment", jp: "自動OSレイテンシ整合付き・リアルタイム4層XYモーフィング（4ブレンド法則）" },
+      { en: "Unified 5-LFO × 19 waveforms + hand-drawn XY Recording + Envelope Follower (Attack/Release)", jp: "全19波形統一 5-LFO ＋ 手描き軌道記録 ＋ エンベロープフォロワー（Atk/Rel独立）" },
+      { en: "Hybrid MasterLimiter — ADAA1 Clipper + 4× True-Peak (16-tap sinc) 0/2ms Lookahead + Live PDC", jp: "ハイブリッド MasterLimiter — ADAA1クリッパー ＋ 4×トゥルーピーク先読みリミッター" },
+      { en: "224 factory presets across 11 categories (including 24 brand-new V2 Showcase patches)", jp: "全11カテゴリ224ファクトリープリセット（V2 Showcase新作24種含む）" },
+      { en: "WCAG-audited Ableton Light default theme + 11 color themes & 70%–160% resizable UI", jp: "WCAG監査済み Ableton Light 標準採用・全11カラーテーマ ＆ 70%–160%リサイズ" },
+      { en: "Zero audio-thread allocations, zero /W4 compiler warnings & JUCE 9.0.4 (C++20 / AVX2)", jp: "オーディオスレッド確保ゼロ・/W4警告ゼロ・JUCE 9.0.4 (C++20 / AVX2) 実装" }
     ],
     repo: "https://github.com/OTODESK4193/QuadMorphFilter",
     accent: "#00d9ff"
